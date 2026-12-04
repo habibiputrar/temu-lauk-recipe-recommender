@@ -32,7 +32,11 @@ export function IngredientPicker({ ingredients, omit = [], onPick, label, placeh
       onChange={event => { setInput(event.target.value); setActive(0); setOpen(true); }}
       onFocus={() => setOpen(true)} onBlur={() => setOpen(false)}
       onKeyDown={event => {
-        if (event.key === 'Escape') { event.stopPropagation(); setOpen(false); }
+        if (event.key === 'Escape' && visible) {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(false);
+        }
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
           event.preventDefault();
           setOpen(true);

@@ -14,7 +14,9 @@ Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.
 
 Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440 px. Logo navbar diperiksa pada ukuran HP dan desktop. Uji beranda juga mencakup tombol bahan cepat dan filter kategori yang tetap aktif setelah kembali dari detail. Tes Chrome juga memeriksa bahwa gambar ilustrasi tampil di kartu dan detail. Tes data juga memeriksa kategori yang sempat hilang setelah bahan satu baris dipecah. Favicon dan ikon 48, 180, 192, dan 512 px diperiksa sebagai PNG dengan alpha.
 
-[Beranda desktop](screenshots/beranda-desktop.png) · [Beranda ponsel](screenshots/beranda-ponsel.png) · [Hasil cari](screenshots/hasil.png) · [Detail](screenshots/detail.png) · [Favorit kosong](screenshots/favorit-kosong.png)
+Tema gelap diuji setelah refresh dan saat pindah halaman di HP. Tab kategori bisa digeser tanpa membuat halaman melebar. Escape menutup saran bahan di panel filter, dan pilihan filter tetap berlaku setelah panel ditutup.
+
+[Desktop terang](screenshots/beranda-desktop.png) · [HP terang](screenshots/beranda-ponsel.png) · [Desktop gelap](screenshots/beranda-gelap-desktop.png) · [HP gelap](screenshots/beranda-gelap-ponsel.png) · [Panel filter](screenshots/filter-resep.png) · [Hasil cari](screenshots/hasil.png) · [Detail](screenshots/detail.png) · [Favorit kosong](screenshots/favorit-kosong.png)
 
 Uji fitur terbaru mencakup pencarian nama, batas bahan tambahan, dan lanjutan mode memasak setelah refresh pada tab yang sama.
 

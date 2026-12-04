@@ -9,7 +9,7 @@ const browser = await chromium.launch(process.env.TEMULAUK_BROWSER
   ? { executablePath: process.env.TEMULAUK_BROWSER }
   : {});
 try {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 950 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   const errors = [];
   const responses = [];
@@ -23,7 +23,7 @@ try {
   await page.waitForFunction(() => {
     const logo = document.querySelector('.logo img');
     const photo = document.querySelector('.recipe-card .recipe-image');
-    return logo?.naturalHeight >= 200 && photo?.naturalWidth >= 600;
+    return logo?.naturalWidth >= 500 && logo.naturalWidth / logo.naturalHeight > 3 && photo?.naturalWidth >= 600;
   });
   assert.ok(await page.locator('.recipe-card .recipe-image').evaluateAll(images =>
     new Set(images.map(image => image.getAttribute('src'))).size >= 3));
@@ -36,16 +36,41 @@ try {
     if (width === 390) await page.screenshot({ path: screenshots + '/beranda-ponsel.png', animations: 'disabled' });
   }
 
+  await page.getByRole('button', { name: 'Aktifkan tema gelap' }).click();
+  await page.reload();
+  await page.getByRole('heading', { name: 'Pilihan resep' }).waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.locator('.logo img').evaluate(image => image.decode());
+  await page.setViewportSize({ width: 1440, height: 950 });
+  await page.screenshot({ path: screenshots + '/beranda-gelap-desktop.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.screenshot({ path: screenshots + '/beranda-gelap-ponsel.png', animations: 'disabled' });
+  await page.getByRole('link', { name: 'Favorit', exact: true }).click();
+  await page.getByRole('heading', { name: 'Resep favorit', exact: true }).waitFor();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  await page.getByRole('link', { name: 'Cari', exact: true }).click();
+  await page.getByRole('group', { name: 'Kategori resep' }).getByRole('button', { name: 'Minuman', exact: true }).click();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'tab ponsel');
+  await page.getByRole('button', { name: 'Semua resep', exact: true }).click();
+  await page.getByRole('button', { name: 'Aktifkan tema terang' }).click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+  await page.setViewportSize({ width: 1440, height: 850 });
+
   const categoryBar = page.getByRole('group', { name: 'Kategori resep' });
   await categoryBar.getByRole('button', { name: 'Minuman', exact: true }).click();
   assert.equal(new URL(page.url()).searchParams.get('kategori'), 'Minuman');
-  assert.ok((await page.locator('.card-category').allTextContents()).every(label => label === 'Minuman'));
+  await page.waitForFunction(() => {
+    const labels = [...document.querySelectorAll('.card-category')];
+    return labels.length > 0 && labels.every(label => label.textContent === 'Minuman');
+  });
   await page.locator('.recipe-card').first().getByRole('link').click();
   await page.getByRole('button', { name: 'Kembali' }).click();
   assert.equal(await categoryBar.getByRole('button', { name: 'Minuman', exact: true }).getAttribute('aria-pressed'), 'true');
   await categoryBar.getByRole('button', { name: 'Semua resep', exact: true }).click();
+  await categoryBar.getByRole('button', { name: 'Semua resep', exact: true, pressed: true }).waitFor();
   const nameSearch = page.getByRole('textbox', { name: 'Cari nama resep' });
   await nameSearch.fill('madura sate');
+  await page.getByRole('heading', { name: 'Sate Ayam Madura', exact: true }).waitFor();
   assert.deepEqual(await page.locator('.recipe-card h3').allTextContents(), ['Sate Ayam Madura']);
   await page.locator('.recipe-card').first().getByRole('link').click();
   await page.getByRole('button', { name: 'Kembali' }).click();
@@ -69,16 +94,27 @@ try {
   await page.getByRole('button', { name: 'Cari resep', exact: true }).click();
   await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
   assert.ok(await page.locator('.match').first().isVisible());
-  await page.getByLabel('Bahan tambahan', { exact: true }).selectOption('0');
+  const filter = page.getByRole('button', { name: /^Filter/ });
+  const filterPanel = page.getByRole('dialog', { name: 'Filter resep' });
+  await filter.click();
+  await filterPanel.getByLabel('Bahan tambahan', { exact: true }).selectOption('0');
+  await filterPanel.getByRole('button', { name: 'Lihat 0 resep' }).click();
   await page.getByText('Belum ada resep yang memenuhi batas bahan tambahan.').waitFor();
   await page.getByRole('button', { name: 'Tampilkan semua jumlah bahan' }).click();
   await page.locator('.match').first().waitFor();
   assert.match(await page.locator('.match-ingredients').first().innerText(), /^Cocok: .+/);
   await page.getByLabel('Urutkan').selectOption('missing');
-  await page.locator('.filter summary').click();
-  await page.getByRole('combobox', { name: 'Bahan yang dihindari' }).fill('terasi');
-  await page.getByRole('option', { name: 'terasi', exact: true }).click();
-  await page.getByRole('button', { name: 'Hapus filter terasi' }).waitFor();
+  await filter.click();
+  await filterPanel.getByRole('combobox', { name: 'Bahan yang dihindari' }).fill('terasi');
+  await filterPanel.getByRole('option', { name: 'terasi', exact: true }).waitFor();
+  await page.keyboard.press('Escape');
+  assert.ok(await filterPanel.isVisible());
+  await page.keyboard.press('ArrowDown');
+  await filterPanel.getByRole('option', { name: 'terasi', exact: true }).click();
+  await filterPanel.getByRole('button', { name: 'Hapus filter terasi' }).waitFor();
+  await page.screenshot({ path: screenshots + '/filter-resep.png', animations: 'disabled' });
+  await filterPanel.getByRole('button', { name: /^Lihat \d+ resep/ }).click();
+  assert.match(await filter.innerText(), /1/);
   const searchUrl = page.url();
   await page.screenshot({ path: screenshots + '/hasil.png', animations: 'disabled' });
   const firstCard = page.locator('.recipe-card').first();

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { Heart, PackageOpen, Search, ShoppingBasket } from 'lucide-react';
+import { Heart, Moon, PackageOpen, Search, ShoppingBasket, Sun } from 'lucide-react';
 import { BackupPanel } from '../components/BackupPanel';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { PantryPage } from '../features/pantry/PantryPage';
@@ -24,6 +24,10 @@ function NotFound({ recipe = false }: { recipe?: boolean }) {
 }
 
 export function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem('temulauk:theme') === 'dark' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
   const [catalog, setCatalog] = useState<Dataset>();
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -31,6 +35,12 @@ export function App() {
   const [pending, setPending] = useState<ShoppingItem[]>([]);
   const { notes, change, warning } = useNotes();
   const location = useLocation();
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#221016' : '#ffffff');
+    try { localStorage.setItem('temulauk:theme', theme); } catch { /* Theme still applies in this tab. */ }
+  }, [theme]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -111,8 +121,13 @@ export function App() {
   return <>
     <a href="#konten" className="skip">Lewati ke konten</a>
     <header className="header"><div className="wrap header-inner">
-      <Link to="/" className="logo"><img src="/brand/logo-navbar-hd.png" alt="Temu Lauk" /></Link>
+      <Link to="/" className="logo"><img src={theme === 'dark' ? '/brand/logo-horizontal-dark.png' : '/brand/logo-horizontal.png'}
+        width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
+      <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
+        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+        {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+      </button>
     </div></header>
     <main id="konten" tabIndex={-1}>
       {warning && <div className="wrap notice" role="alert">{warning}</div>}
