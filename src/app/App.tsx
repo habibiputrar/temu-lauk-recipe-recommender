@@ -111,7 +111,7 @@ export function App() {
   return <>
     <a href="#konten" className="skip">Lewati ke konten</a>
     <header className="header"><div className="wrap header-inner">
-      <Link to="/" className="logo"><img src="/brand/logo-navbar.png" alt="Temu Lauk" /></Link>
+      <Link to="/" className="logo"><img src="/brand/logo-navbar-hd.png" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
     </div></header>
     <main id="konten" tabIndex={-1}>

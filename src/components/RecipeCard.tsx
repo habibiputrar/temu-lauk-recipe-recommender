@@ -5,12 +5,35 @@ import type { Recipe } from '../types/data';
 import type { Match } from '../features/recommendations/rank';
 import { webUrl } from '../lib/dataset';
 
+const categoryPhotos = new Map([
+  ['Pembuka', 'pembuka'],
+  ['Kue dan camilan', 'kue'],
+  ['Minuman', 'minuman'],
+]);
+
+function illustrationFor(recipe: Recipe) {
+  const category = categoryPhotos.get(recipe.category ?? '');
+  if (category) return category;
+  if (/\b(ikan|bandeng|gurame|tongkol|patin|kakap|lele|cakalang|nila|gurami)\b/i.test(recipe.title)) return 'ikan';
+  if (/\b(soto|sup|sop)\b/i.test(recipe.title)) return 'soto';
+  if (/\bayam\b/i.test(recipe.title)) return 'ayam';
+  return 'utama';
+}
+
 export function RecipeImage({ recipe }: { recipe: Recipe }) {
-  const [failed, setFailed] = useState<string>();
-  const url = webUrl(recipe.imageUrl);
-  return url && failed !== url
-    ? <img className="recipe-image" src={url} loading="lazy" alt={recipe.title} onError={() => setFailed(url)} />
-    : <div className="recipe-placeholder" aria-hidden="true"><Utensils size={32} strokeWidth={1.3} /></div>;
+  const [failed, setFailed] = useState<string[]>([]);
+  const photo = webUrl(recipe.imageUrl);
+  const illustration = '/food/' + illustrationFor(recipe) + '.jpg';
+  const url = [photo, illustration].find(value => value && !failed.includes(value));
+  if (!url) {
+    return <div className="recipe-placeholder" aria-hidden="true"><Utensils size={32} strokeWidth={1.3} /></div>;
+  }
+  const illustrated = url === illustration;
+  return <figure className="recipe-media">
+    <img className="recipe-image" src={url} loading="lazy" alt={illustrated ? '' : recipe.title}
+      onError={() => setFailed(previous => [...previous, url])} />
+    {illustrated && <figcaption>Ilustrasi</figcaption>}
+  </figure>;
 }
 
 export function FavoriteButton({ recipe, saved, toggle, compact = false }: {

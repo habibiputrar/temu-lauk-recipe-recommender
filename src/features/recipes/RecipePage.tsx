@@ -39,7 +39,7 @@ export function RecipePage({ recipe, saved, pantry, toggle, addShopping }: {
       </div>
       <FavoriteButton recipe={recipe} saved={saved} toggle={toggle} />
     </div>
-    {recipe.imageUrl && <RecipeImage recipe={recipe} />}
+    <div className="detail-media"><RecipeImage recipe={recipe} /></div>
     <div className="detail-grid">
       <section className="panel">
         <h2>Bahan</h2>

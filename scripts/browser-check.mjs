@@ -20,6 +20,13 @@ try {
   await page.goto(origin);
   await page.getByRole('heading', { name: 'Pilihan resep' }).waitFor();
   await page.locator('.recipe-card').first().waitFor();
+  await page.waitForFunction(() => {
+    const logo = document.querySelector('.logo img');
+    const photo = document.querySelector('.recipe-card .recipe-image');
+    return logo?.naturalHeight >= 200 && photo?.naturalWidth >= 600;
+  });
+  assert.ok(await page.locator('.recipe-card .recipe-image').evaluateAll(images =>
+    new Set(images.map(image => image.getAttribute('src'))).size >= 3));
   await page.evaluate(() => document.fonts.ready);
   const initialRequests = responses.length;
   await page.screenshot({ path: screenshots + '/beranda-desktop.png', animations: 'disabled' });
@@ -54,6 +61,8 @@ try {
   assert.equal(page.url(), searchUrl);
   await firstCard.getByRole('link').click();
   await page.getByRole('heading', { name: title, exact: true }).waitFor();
+  await page.waitForFunction(() => document.querySelector('.detail-media .recipe-image')?.naturalWidth >= 600);
+  await page.locator('.detail-media').getByText('Ilustrasi', { exact: true }).waitFor();
   const detailUrl = page.url();
   await page.screenshot({ path: screenshots + '/detail.png', animations: 'disabled' });
   for (const width of [360, 390, 768, 1024, 1440]) {
