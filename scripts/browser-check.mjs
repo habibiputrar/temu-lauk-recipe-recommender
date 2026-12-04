@@ -175,6 +175,7 @@ try {
   await page.getByRole('button', { name: 'Hapus tempe', exact: true }).waitFor();
 
   await page.getByRole('link', { name: 'Belanja', exact: true }).click();
+  await page.getByRole('heading', { name: 'Daftar belanja', exact: true }).waitFor();
   assert.equal(await page.getByRole('checkbox').count(), 1);
   await page.getByLabel('Nama bahan').fill('Jeruk untuk sarapan');
   await page.getByLabel('Jumlah (opsional)').fill('3 buah');
