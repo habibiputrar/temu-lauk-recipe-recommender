@@ -12,7 +12,7 @@ Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.
 2. Simpan resep, isi dapur, dan daftar belanja. Muat ulang halaman. Coba tambah satu bahan dari resep, tandai item belanja, hapus, lalu urungkan.
 3. Ekspor dan impor cadangan. Coba file impor rusak, catatan browser rusak, dan manifest yang gagal dimuat.
 
-Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440 px. Logo navbar diperiksa pada ukuran HP dan desktop. Tes Chrome juga memeriksa bahwa gambar ilustrasi tampil di kartu dan detail. Tes data juga memeriksa kategori yang sempat hilang setelah bahan satu baris dipecah. Favicon dan ikon 48, 180, 192, dan 512 px diperiksa sebagai PNG dengan alpha.
+Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440 px. Logo navbar diperiksa pada ukuran HP dan desktop. Uji beranda juga mencakup tombol bahan cepat dan filter kategori yang tetap aktif setelah kembali dari detail. Tes Chrome juga memeriksa bahwa gambar ilustrasi tampil di kartu dan detail. Tes data juga memeriksa kategori yang sempat hilang setelah bahan satu baris dipecah. Favicon dan ikon 48, 180, 192, dan 512 px diperiksa sebagai PNG dengan alpha.
 
 [Beranda desktop](screenshots/beranda-desktop.png) · [Beranda ponsel](screenshots/beranda-ponsel.png) · [Hasil cari](screenshots/hasil.png) · [Detail](screenshots/detail.png) · [Favorit kosong](screenshots/favorit-kosong.png)
 
@@ -26,7 +26,7 @@ Pemeriksaan ini melihat jumlah bahan yang cocok dan bahan tambahan di tiga hasil
 
 ## Ukuran build lokal
 
-Dalam pengukuran awal sebelum penambahan foto, beranda membuat 10 request. Build dengan foto berukuran 293,18 kB JS (92,95 kB gzip), 11,00 kB CSS (3,40 kB gzip), dan katalog 458.448 byte (72.365 byte gzip). Dari 100 kali pengulangan di Node.js, rata-rata parsing katalog 2,18 ms dan pencarian yang memberi hasil 0,12–0,23 ms. Mesin pencarian masih cukup dijalankan di thread utama pada ukuran data ini.
+Dalam pengukuran awal sebelum penambahan foto, beranda membuat 10 request. Build dengan foto berukuran 297,03 kB JS (94,20 kB gzip), 12,55 kB CSS (3,68 kB gzip), dan katalog 458.448 byte (72.365 byte gzip). Dari 100 kali pengulangan di Node.js, rata-rata parsing katalog 2,18 ms dan pencarian yang memberi hasil 0,12–0,23 ms. Mesin pencarian masih cukup dijalankan di thread utama pada ukuran data ini.
 
 Tes browser yang sama juga lulus di [situs produksi](https://temu-lauk.vercel.app) pada 4 Desember 2026. Akses langsung ke detail berhasil dan Chrome tidak mencatat error JavaScript.
 

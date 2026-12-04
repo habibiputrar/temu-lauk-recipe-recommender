@@ -36,6 +36,20 @@ try {
     if (width === 390) await page.screenshot({ path: screenshots + '/beranda-ponsel.png', animations: 'disabled' });
   }
 
+  const categoryBar = page.getByRole('group', { name: 'Kategori resep' });
+  await categoryBar.getByRole('button', { name: 'Minuman', exact: true }).click();
+  assert.equal(new URL(page.url()).searchParams.get('kategori'), 'Minuman');
+  assert.ok((await page.locator('.card-category').allTextContents()).every(label => label === 'Minuman'));
+  await page.locator('.recipe-card').first().getByRole('link').click();
+  await page.getByRole('button', { name: 'Kembali' }).click();
+  assert.equal(await categoryBar.getByRole('button', { name: 'Minuman', exact: true }).getAttribute('aria-pressed'), 'true');
+  await categoryBar.getByRole('button', { name: 'Semua resep', exact: true }).click();
+  const quick = page.getByRole('button', { name: 'Pilih cepat tahu', exact: true });
+  await quick.click();
+  await page.getByRole('button', { name: 'Hapus tahu', exact: true }).waitFor();
+  await quick.click();
+  await page.getByRole('button', { name: 'Hapus tahu', exact: true }).waitFor({ state: 'hidden' });
+
   const input = page.getByRole('combobox', { name: 'Bahan yang tersedia' });
   await input.fill('tahu');
   await input.press('Escape');

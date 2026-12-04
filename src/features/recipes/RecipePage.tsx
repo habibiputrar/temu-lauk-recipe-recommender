@@ -33,16 +33,17 @@ export function RecipePage({ recipe, saved, pantry, toggle, addShopping }: {
       ? <button className="back-link text-button" onClick={() => navigate(-1)}>Kembali</button>
       : <Link className="back-link" to={'/' + location.search}>Kembali</Link>}
     <div className="detail-header">
-      <div><h1>{recipe.title}</h1>
+      <div>{recipe.category && <p className="detail-category">{recipe.category}</p>}
+        <h1>{recipe.title}</h1>
         {source && <p><a href={source} target="_blank" rel="noreferrer">Sumber resep · LorthGyu</a>
           {' · '}<a href="/data/NOTICE.txt">Lisensi dan atribusi</a></p>}
       </div>
       <FavoriteButton recipe={recipe} saved={saved} toggle={toggle} />
     </div>
-    <div className="detail-media"><RecipeImage recipe={recipe} /></div>
     <div className="detail-grid">
       <section className="panel">
-        <h2>Bahan</h2>
+        <div className="detail-media"><RecipeImage recipe={recipe} /></div>
+        <div className="detail-panel-heading"><h2>Bahan</h2><span>{recipe.ingredients.length} item</span></div>
         <ul className="ingredient-lines">{recipe.ingredients.map(row => <li key={row.position}>{row.originalText}
           {available.has(row.ingredientId) && <span className="available">Tersedia</span>}</li>)}</ul>
         {recipe.ingredients.some(row => !available.has(row.ingredientId)) && <button className="button secondary" onClick={() => {
@@ -61,7 +62,7 @@ export function RecipePage({ recipe, saved, pantry, toggle, addShopping }: {
         </fieldset>}
       </section>
       <section className="panel">
-        <div className="section-heading"><h2>Langkah memasak</h2>
+        <div className="section-heading"><div><h2>Langkah memasak</h2><p>{recipe.steps.length} langkah</p></div>
           <button className="button secondary" onClick={() => { setStep(0); setMode(true); }}><BookOpen size={18} />Mode memasak</button></div>
         <ol className="steps">{recipe.steps.map(item => <li key={item.position}>{item.instruction}</li>)}</ol>
       </section>

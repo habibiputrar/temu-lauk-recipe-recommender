@@ -1,10 +1,19 @@
 import { useLayoutEffect, useRef, type FormEvent } from 'react';
 import { useNavigationType, useSearchParams } from 'react-router-dom';
-import { CookingPot, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Check, Coffee, CookingPot, Cookie, LayoutGrid, Plus, Salad, Search, SlidersHorizontal, X } from 'lucide-react';
 import { IngredientPicker } from '../../components/IngredientPicker';
 import { RecipeCard } from '../../components/RecipeCard';
 import { recommend, type Order } from '../recommendations/rank';
 import type { Dataset, Favorite, PantryItem } from '../../types/data';
+
+const categories = [
+  { label: 'Semua resep', icon: LayoutGrid },
+  { label: 'Masakan utama', icon: CookingPot },
+  { label: 'Pembuka', icon: Salad },
+  { label: 'Kue dan camilan', icon: Cookie },
+  { label: 'Minuman', icon: Coffee },
+];
+const suggestedIngredients = ['ayam', 'telur', 'tahu', 'tempe', 'wortel'];
 
 export function SearchPage({ data, favorites, pantry, toggle }: {
   data: Dataset; favorites: Favorite[]; pantry: PantryItem[]; toggle: (id: string) => void;
@@ -54,11 +63,17 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
   const pantryIds = pantry.map(item => item.ingredientId).filter(id => names.has(id));
   const matches = queried ? recommend(data, selected, excluded, order) : [];
   const stapleOnly = selected.every(id => data.index.staples.includes(id));
-  const hasMainDishes = data.recipes.some(recipe => recipe.category === 'Masakan utama');
-  const initial = data.recipes.filter(recipe => (!hasMainDishes || recipe.category === 'Masakan utama') &&
-    !recipe.ingredients.some(row => excluded.includes(row.ingredientId)));
-  const shown = queried ? matches.slice(0, limit) : initial.slice(0, limit).map(recipe => ({ recipe, matched: [], missing: [], relevant: 0, score: 0 }));
-  const count = queried ? matches.length : initial.length;
+  const all = queried ? matches.map(match => ({ recipe: match.recipe, match })) :
+    data.recipes.filter(recipe => !recipe.ingredients.some(row => excluded.includes(row.ingredientId)))
+      .map(recipe => ({ recipe, match: undefined }));
+  const category = categories.find(item => item.label === params.get('kategori'))?.label ?? categories[0].label;
+  const filtered = category === categories[0].label ? all : all.filter(item => item.recipe.category === category);
+  const shown = filtered.slice(0, limit);
+  const count = filtered.length;
+  const ingredientSuggestions = suggestedIngredients.flatMap(name => {
+    const ingredient = data.ingredients.find(item => item.name === name);
+    return ingredient ? [ingredient] : [];
+  });
 
   return <>
     <section className="hero">
@@ -79,6 +94,19 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
                 {names.get(id)}<X size={15} /></button>)}
               <button type="button" className="text-button" onClick={() => update('bahan', [], false)}>Hapus semua</button>
             </div>}
+            {!!ingredientSuggestions.length && <div className="quick-ingredients" role="group" aria-label="Pilihan bahan cepat">
+              {!selected.length && <span>Coba pilih</span>}
+              {ingredientSuggestions.map(item => {
+                const picked = selected.includes(item.id);
+                const Icon = picked ? Check : Plus;
+                const next = picked ? selected.filter(id => id !== item.id) : [...selected, item.id];
+                return <button className="quick-ingredient" type="button" key={item.id}
+                  aria-label={'Pilih cepat ' + item.name} aria-pressed={picked}
+                  onClick={() => update('bahan', next, queried && !!next.length)}>
+                  <Icon size={14} aria-hidden="true" />{item.name}
+                </button>;
+              })}
+            </div>}
             {!!pantryIds.length && <button type="button" className="text-button" onClick={() =>
               update('bahan', [...new Set([...selected, ...pantryIds])], queried)}>Pakai bahan dari Isi Dapur</button>}
           </form>
@@ -88,13 +116,19 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
     <section className="wrap results" aria-labelledby="hasil">
       <div className="section-heading">
         <div><h2 id="hasil" tabIndex={-1} ref={result}>{queried ? 'Resep yang cocok' : 'Pilihan resep'}</h2>
-          {queried && <p role="status">{count} resep · {selected.map(id => names.get(id)).join(', ')}</p>}</div>
+          <p role="status">{count} resep{queried ? ' · ' + selected.map(id => names.get(id)).join(', ') : ''}</p></div>
         {queried && <label className="sort">Urutkan
           <select value={order} onChange={event => update('urut', event.target.value === 'missing' ? ['tambahan'] : [])}>
             <option value="relevance">Paling cocok</option>
             <option value="missing">Tambahan bahan paling sedikit</option>
           </select>
         </label>}
+      </div>
+      <div className="recipe-categories" role="group" aria-label="Kategori resep">
+        {categories.map(({ label, icon: Icon }, index) => <button type="button" className="recipe-category" key={label}
+          aria-pressed={category === label} onClick={() => update('kategori', index ? [label] : [])}>
+          <Icon size={18} aria-hidden="true" /><span>{label}</span>
+        </button>)}
       </div>
       <details className="filter" open={excluded.length ? true : undefined}>
         <summary><SlidersHorizontal size={17} /> Bahan yang dihindari{excluded.length ? ' (' + excluded.length + ')' : ''}</summary>
@@ -105,11 +139,13 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
           aria-label={'Hapus filter ' + names.get(id)} onClick={() => update('hindari', excluded.filter(item => item !== id))}>
           {names.get(id)}<X size={15} /></button>)}</div>
       </details>
-      {shown.length ? <div className="recipe-grid">{shown.map(match => <RecipeCard key={match.recipe.id} recipe={match.recipe}
-        match={queried ? match : undefined} names={names} saved={favorites.some(item => item.recipeId === match.recipe.id)} toggle={toggle} />)}</div>
+      {shown.length ? <div className="recipe-grid">{shown.map(({ recipe, match }) => <RecipeCard key={recipe.id} recipe={recipe}
+        match={match} names={names} saved={favorites.some(item => item.recipeId === recipe.id)} toggle={toggle} />)}</div>
         : <div className="empty"><CookingPot size={34} /><p>{queried && stapleOnly
           ? 'Tambahkan bahan utama seperti telur, tempe, atau sayuran.'
-          : 'Belum ada resep yang cocok. Coba ubah pilihan bahan.'}</p></div>}
+          : category === categories[0].label ? 'Belum ada resep yang cocok. Coba ubah pilihan bahan.' : 'Tidak ada resep di kategori ini dengan filter yang dipilih.'}</p>
+          {category !== categories[0].label && <button type="button" className="button secondary" onClick={() =>
+            update('kategori', [])}>Lihat semua kategori</button>}</div>}
       {limit < count && <div className="load-more"><button className="button secondary" onClick={() =>
         update('jumlah', [String(limit + 9)])}>Muat lagi</button></div>}
     </section>

@@ -51,17 +51,24 @@ export function RecipeCard({ recipe, saved, toggle, match, names }: {
   recipe: Recipe; saved: boolean; toggle: (id: string) => void; match?: Match; names?: Map<string, string>;
 }) {
   const location = useLocation();
+  const ingredientIds = [...new Set(recipe.ingredients.map(row => row.ingredientId))];
+  const preview = ingredientIds.slice(0, 3).flatMap(id => {
+    const name = names?.get(id);
+    return name ? [name] : [];
+  });
   return <article className="recipe-card">
     <Link to={'/resep/' + recipe.id + (match ? location.search : '')} state={{ from: location.pathname + location.search }}
       className="card-link">
       <RecipeImage recipe={recipe} />
       <div className="card-copy">
+        {recipe.category && <p className="card-category">{recipe.category}</p>}
         <h3>{recipe.title}</h3>
-        {match && <>
+        {match ? <>
           <p className="match">Kamu punya {match.matched.length} dari {match.matched.length + match.missing.length} bahan</p>
           <p>{match.missing.length ? 'Perlu tambahan: ' + match.missing.slice(0, 3).map(id => names?.get(id) ?? id).join(', ') +
             (match.missing.length > 3 ? ' dan ' + (match.missing.length - 3) + ' lainnya' : '') : 'Semua bahan tersedia.'}</p>
-        </>}
+        </> : !!preview.length && <p>{preview.join(', ')}{ingredientIds.length > preview.length
+          ? ' + ' + (ingredientIds.length - preview.length) + ' bahan' : ''}</p>}
       </div>
     </Link>
     <FavoriteButton recipe={recipe} saved={saved} toggle={toggle} compact />
