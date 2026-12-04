@@ -3,16 +3,17 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { BookOpen, ShoppingBasket } from 'lucide-react';
 import { FavoriteButton, RecipeImage } from '../../components/RecipeCard';
 import { webUrl } from '../../lib/dataset';
-import type { PantryItem, Recipe } from '../../types/data';
+import { expandIngredients } from '../recommendations/rank';
+import type { Dataset, PantryItem, Recipe } from '../../types/data';
 
-export function RecipePage({ recipe, saved, pantry, toggle, addShopping }: {
-  recipe: Recipe; saved: boolean; pantry: PantryItem[]; toggle: (id: string) => void;
+export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping }: {
+  catalog: Dataset; recipe: Recipe; saved: boolean; pantry: PantryItem[]; toggle: (id: string) => void;
   addShopping: (items: Recipe['ingredients']) => void;
 }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const available = new Set(params.has('bahan') ? params.getAll('bahan') : pantry.map(item => item.ingredientId));
+  const available = expandIngredients(catalog, params.has('bahan') ? params.getAll('bahan') : pantry.map(item => item.ingredientId));
   const source = webUrl(recipe.sourceUrl);
   const [mode, setMode] = useState(false);
   const [step, setStep] = useState(0);

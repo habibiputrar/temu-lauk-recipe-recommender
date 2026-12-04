@@ -2,7 +2,7 @@
 
 Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.js 24.22.3, npm 11.19.1, dan Python 3.15.2.
 
-- `npm test` — 5 tes lulus, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
+- `npm test` — 6 tes lulus, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
 - `npm run build` — lulus. Vite mencatat peringatan `use client` dari dependensi.
 - `node scripts/browser-check.mjs` — lulus di build lokal. Tidak ada error JavaScript atau respons aset gagal pada alur normal.
 
@@ -18,11 +18,17 @@ Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440
 
 ## Catatan hasil cari
 
-- Ayam + bawang putih menghasilkan Ayam Taliwang, Sate Ayam Madura, dan Rendang Ayam di tiga posisi pertama.
-- Tempe + cabai rawit menempatkan Sambal Goreng Tempe di atas. Telur + tahu menempatkan Gulai Cumi Isi Tahu di atas, meski pengguna masih perlu cumi. Jumlah bahan tambahan bisa jadi alasan memilih urutan lain.
-- Kangkung + wortel memberi 6 hasil dan kencur memberi 13. Garam + minyak goreng, kueri kosong, dan filter yang menolak semua bahan pilihan memberi 0 hasil.
+Jalankan `node scripts/evaluate-recommendations.mjs` untuk membandingkan tiga metode di katalog yang sama. Enam kueri punya resep acuan yang dipilih dari judul dan daftar bahan. Hit@3 menghitung kueri yang punya resep acuan di tiga teratas. MRR memberi bobot lebih tinggi pada resep acuan yang muncul lebih awal.
 
-Pemeriksaan ini melihat jumlah bahan yang cocok dan bahan tambahan di tiga hasil teratas. Precision@K belum dihitung karena belum ada label relevansi independen.
+| Metode | Hit@3 | MRR |
+| --- | --- | --- |
+| Proporsi bahan cocok | 4/6 | 0,616 |
+| TF-IDF dengan kecocokan persis | 5/6 | 0,767 |
+| TF-IDF dengan variasi bahan dan aturan judul | 6/6 | 1,000 |
+
+Untuk ayam + santan, resep acuan pertama naik dari peringkat 10 ke 1 pada versi yang dipakai aplikasi. Telur + tahu menempatkan Tahu Campur Lamongan di peringkat 1. Perkedel Kentang tercatat memakai telur lagi setelah bagian dalam tanda kurung dipertahankan saat ekspor.
+
+Enam kueri ini dipakai untuk mengecek regresi dan dipilih dari kasus yang diperiksa saat pengembangan. Angkanya belum mewakili akurasi pada pengguna atau kueri lain. [Skrip dan resep acuan](../scripts/evaluate-recommendations.mjs)
 
 ## Ukuran build lokal
 

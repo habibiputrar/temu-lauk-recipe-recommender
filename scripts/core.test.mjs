@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { recommend, normalizeSearch } from '../src/features/recommendations/rank.ts';
+import { expandIngredients, recommend, normalizeSearch } from '../src/features/recommendations/rank.ts';
 import { parseBackup, serialize } from '../src/lib/storage.ts';
 
 const manifest = JSON.parse(readFileSync('public/data/manifest.json'));
@@ -65,7 +65,7 @@ test('cosine and candidate ranking match independent Python scoring', () => {
   assert.equal(process.status, 0, process.stderr);
   const expected = JSON.parse(process.stdout);
   for (const [i, query] of queries.entries()) {
-    const actual = recommend(data, query);
+    const actual = recommend(data, query, [], 'relevance', 'tfidf');
     assert.equal(actual.length, expected[i].length);
     for (const item of actual) {
       assert.ok(Math.abs(item.score - expected[i].find(row => row[0] === item.recipe.id)[1]) < 1e-12);
@@ -74,6 +74,22 @@ test('cosine and candidate ranking match independent Python scoring', () => {
       if (actual[j].relevant === actual[j - 1].relevant) assert.ok(actual[j - 1].score >= actual[j].score - 1e-12);
     }
   }
+});
+
+test('pantry ranking handles preparation variants and guards avoided families', () => {
+  const egg = id('telur');
+  const potato = id('kentang');
+  const coconut = id('santan');
+  assert.ok(expandIngredients(data, [egg]).has(id('telur rebus')));
+  assert.ok(expandIngredients(data, [coconut]).has(id('santan kental')));
+  assert.ok(!expandIngredients(data, [coconut]).has(id('susu cair')));
+  const perkedel = recommend(data, [potato, egg]).find(row => row.recipe.id === 'idr-88');
+  assert.ok(perkedel.matched.includes(egg));
+  assert.ok(!perkedel.recipe.ingredients.some(row => row.originalText.startsWith('dikocok untuk celupan')));
+  const results = recommend(data, [id('ayam')], [coconut]);
+  assert.ok(results.length);
+  assert.ok(results.every(row => row.recipe.ingredients.every(ingredient =>
+    !expandIngredients(data, [coconut]).has(ingredient.ingredientId))));
 });
 
 test('backup accepts valid notes and rejects malformed or unknown fields', () => {

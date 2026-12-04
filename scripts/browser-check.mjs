@@ -62,6 +62,7 @@ try {
   await page.getByRole('button', { name: 'Cari resep', exact: true }).click();
   await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
   assert.ok(await page.locator('.match').first().isVisible());
+  assert.match(await page.locator('.match-ingredients').first().innerText(), /^Cocok: .+/);
   await page.getByLabel('Urutkan').selectOption('missing');
   await page.locator('.filter summary').click();
   await page.getByRole('combobox', { name: 'Bahan yang dihindari' }).fill('terasi');

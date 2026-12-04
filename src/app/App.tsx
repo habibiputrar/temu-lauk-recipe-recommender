@@ -150,6 +150,6 @@ function RecipeRoute({ catalog, notes, toggle, addShopping }: {
 }) {
   const { id } = useParams();
   const recipe = catalog.recipes.find(item => item.id === id);
-  return recipe ? <RecipePage key={recipe.id} recipe={recipe} pantry={notes.pantry}
+  return recipe ? <RecipePage key={recipe.id} catalog={catalog} recipe={recipe} pantry={notes.pantry}
     saved={notes.favorites.some(item => item.recipeId === recipe.id)} toggle={toggle} addShopping={addShopping} /> : <NotFound recipe />;
 }

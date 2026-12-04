@@ -92,6 +92,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:700;padding:.65rem 0;min-hei
 .card-copy p{font-size:.91rem;color:var(--muted)}
 .card-copy .card-category{margin:0 0 .28rem;color:#7b2740;font-size:.8rem;font-weight:700}
 .card-copy .match{color:var(--ink);font-weight:700}
+.card-copy .match-ingredients{color:#24502a}
 .favorite-button{position:absolute;top:.65rem;right:.65rem;border-radius:50%;background:#fffaf8}
 .favorite-button[aria-pressed=true]{color:#a31436}
 .load-more{text-align:center;margin-top:1.35rem}

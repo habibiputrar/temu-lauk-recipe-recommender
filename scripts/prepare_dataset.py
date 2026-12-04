@@ -49,15 +49,32 @@ VARIANTS = {
 GROUP = re.compile(r"^(?:bumbu [^:]+|pelengkap|rempah utuh|saus|sambal):\s*", re.I)
 MEASURED_SEPARATOR = re.compile(r"(?:,\s*|\s+dan\s+|\s+\+\s+)(?=\d)", re.I)
 
+def mask_parentheses(line):
+    depth = 0
+    masked = []
+    for char in line:
+        if char == "(":
+            depth += 1
+        masked.append(" " if depth else char)
+        if char == ")" and depth:
+            depth -= 1
+    return "".join(masked)
+
 def parts_of(line):
     group = GROUP.match(line)
     if group:
-        return [part.strip() for part in re.split(r",\s+(?:dan\s+)?", line[group.end():]) if part.strip()]
-    match = PREP.search(line.casefold())
-    body, preparation = (line[:match.start()], line[match.start():]) if match else (line, "")
-    pieces = MEASURED_SEPARATOR.split(body)
-    pieces[-1] += preparation
-    return pieces
+        line = line[group.end():]
+    masked = mask_parentheses(line)
+    preparation = PREP.search(masked.lower())
+    end = preparation.start() if preparation and not group else len(line)
+    separators = re.compile(r",\s+(?:dan\s+)?") if group else MEASURED_SEPARATOR
+    start = 0
+    pieces = []
+    for match in separators.finditer(masked, 0, end):
+        pieces.append(line[start:match.start()].strip())
+        start = match.end()
+    pieces.append(line[start:].strip())
+    return [part for part in pieces if part]
 
 def clean(value):
     return " ".join("".join(" " if unicodedata.category(c).startswith("C") else c for c in value).split()) if isinstance(value, str) else ""
@@ -165,7 +182,7 @@ def export(path, output, audit_path, generated_at):
     data = {"schemaVersion": 1,
             "ingredients": sorted((catalog[key] for key in idf), key=lambda item: item["name"]),
             "recipes": list(recipes.values()),
-            "index": {"normalizationVersion": 1, "tf": "binary", "idf": idf, "norms": norms,
+            "index": {"normalizationVersion": 2, "tf": "binary", "idf": idf, "norms": norms,
                       "staples": [key for key in idf if catalog[key]["name"] in STAPLES]}}
     version = hashlib.sha256(encode(data)).hexdigest()[:16]
     data["datasetVersion"] = version

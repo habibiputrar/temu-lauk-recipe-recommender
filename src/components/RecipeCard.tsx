@@ -65,6 +65,7 @@ export function RecipeCard({ recipe, saved, toggle, match, names }: {
         <h3>{recipe.title}</h3>
         {match ? <>
           <p className="match">Kamu punya {match.matched.length} dari {match.matched.length + match.missing.length} bahan</p>
+          <p className="match-ingredients">Cocok: {match.matched.map(id => names?.get(id) ?? id).join(', ')}</p>
           <p>{match.missing.length ? 'Perlu tambahan: ' + match.missing.slice(0, 3).map(id => names?.get(id) ?? id).join(', ') +
             (match.missing.length > 3 ? ' dan ' + (match.missing.length - 3) + ' lainnya' : '') : 'Semua bahan tersedia.'}</p>
         </> : !!preview.length && <p>{preview.join(', ')}{ingredientIds.length > preview.length

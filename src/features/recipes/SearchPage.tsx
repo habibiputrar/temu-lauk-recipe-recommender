@@ -3,7 +3,7 @@ import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { Check, Coffee, CookingPot, Cookie, LayoutGrid, Plus, Salad, Search, SlidersHorizontal, X } from 'lucide-react';
 import { IngredientPicker } from '../../components/IngredientPicker';
 import { RecipeCard } from '../../components/RecipeCard';
-import { recommend, type Order } from '../recommendations/rank';
+import { expandIngredients, recommend, type Order } from '../recommendations/rank';
 import type { Dataset, Favorite, PantryItem } from '../../types/data';
 
 const categories = [
@@ -62,9 +62,10 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
 
   const pantryIds = pantry.map(item => item.ingredientId).filter(id => names.has(id));
   const matches = queried ? recommend(data, selected, excluded, order) : [];
+  const avoidedIngredients = expandIngredients(data, excluded);
   const stapleOnly = selected.every(id => data.index.staples.includes(id));
   const all = queried ? matches.map(match => ({ recipe: match.recipe, match })) :
-    data.recipes.filter(recipe => !recipe.ingredients.some(row => excluded.includes(row.ingredientId)))
+    data.recipes.filter(recipe => !recipe.ingredients.some(row => avoidedIngredients.has(row.ingredientId)))
       .map(recipe => ({ recipe, match: undefined }));
   const category = categories.find(item => item.label === params.get('kategori'))?.label ?? categories[0].label;
   const filtered = category === categories[0].label ? all : all.filter(item => item.recipe.category === category);
