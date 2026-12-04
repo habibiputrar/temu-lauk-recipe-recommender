@@ -4,6 +4,7 @@ import { BookOpen, Check, ShoppingBasket, X } from 'lucide-react';
 import { FavoriteButton, RecipeImage } from '../../components/RecipeCard';
 import { webUrl } from '../../lib/dataset';
 import { expandIngredients } from '../recommendations/rank';
+import { recipePhotos } from './photos';
 import type { Dataset, PantryItem, Recipe } from '../../types/data';
 
 export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping }: {
@@ -15,6 +16,7 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
   const [params] = useSearchParams();
   const available = expandIngredients(catalog, params.has('bahan') ? params.getAll('bahan') : pantry.map(item => item.ingredientId));
   const source = webUrl(recipe.sourceUrl);
+  const photo = recipePhotos[recipe.id];
   const cookingKey = 'temulauk:cooking:v1:' + recipe.id;
   const [mode, setMode] = useState(false);
   const [step, setStep] = useState(() => {
@@ -58,7 +60,12 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
     </div>
     <div className="detail-grid">
       <section className="panel">
-        <div className="detail-media"><RecipeImage recipe={recipe} /></div>
+        {(photo || webUrl(recipe.imageUrl)) && <div className="detail-media">
+          <RecipeImage recipe={recipe} />
+          {photo && <p className="photo-credit">Foto oleh <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>
+            {' · '}<a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
+            {' · ukuran disesuaikan'}</p>}
+        </div>}
         <div className="detail-panel-heading"><h2>Bahan</h2><span>{recipe.ingredients.length} item</span></div>
         <ul className="ingredient-lines">{recipe.ingredients.map(row => <li key={row.position}>{row.originalText}
           {available.has(row.ingredientId) && <span className="available">Tersedia</span>}</li>)}</ul>

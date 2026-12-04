@@ -27,6 +27,11 @@ try {
   });
   assert.ok(await page.locator('.recipe-card .recipe-image').evaluateAll(images =>
     new Set(images.map(image => image.getAttribute('src'))).size >= 3));
+  const sateCard = page.locator('.recipe-card').filter({ has: page.getByRole('heading', { name: 'Sate Ayam Madura', exact: true }) });
+  assert.equal(await sateCard.getByRole('img').getAttribute('src'), '/food/hidangan/idr-90.jpg');
+  const avocadoCard = page.locator('.recipe-card').filter({ has: page.getByRole('heading', { name: 'Avocado Coffee', exact: true }) });
+  await avocadoCard.getByText('Foto belum tersedia', { exact: true }).waitFor();
+  assert.equal(await avocadoCard.getByRole('img').count(), 0);
   await page.evaluate(() => document.fonts.ready);
   const initialRequests = responses.length;
   await page.screenshot({ path: screenshots + '/beranda-desktop.png', animations: 'disabled' });
@@ -73,6 +78,10 @@ try {
   await page.getByRole('heading', { name: 'Sate Ayam Madura', exact: true }).waitFor();
   assert.deepEqual(await page.locator('.recipe-card h3').allTextContents(), ['Sate Ayam Madura']);
   await page.locator('.recipe-card').first().getByRole('link').click();
+  await page.getByRole('heading', { name: 'Sate Ayam Madura', exact: true }).waitFor();
+  await page.waitForFunction(() => document.querySelector('.detail-media .recipe-image')?.naturalWidth >= 600);
+  await page.getByRole('link', { name: 'Icfam90', exact: true }).waitFor();
+  await page.getByRole('link', { name: 'CC BY-SA 4.0', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Kembali' }).click();
   assert.equal(await nameSearch.inputValue(), 'madura sate');
   await page.getByRole('button', { name: 'Hapus nama resep', exact: true }).click();
@@ -123,8 +132,6 @@ try {
   assert.equal(page.url(), searchUrl);
   await firstCard.getByRole('link').click();
   await page.getByRole('heading', { name: title, exact: true }).waitFor();
-  await page.waitForFunction(() => document.querySelector('.detail-media .recipe-image')?.naturalWidth >= 600);
-  await page.locator('.detail-media').getByText('Ilustrasi', { exact: true }).waitFor();
   const detailUrl = page.url();
   await page.screenshot({ path: screenshots + '/detail.png', animations: 'disabled' });
   for (const width of [360, 390, 768, 1024, 1440]) {

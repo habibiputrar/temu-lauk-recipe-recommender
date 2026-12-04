@@ -8,11 +8,11 @@ Repositori ricotandrio menunjuk ke dataset Kaggle canggih. Izin distribusi ulang
 
 Berkas JSONL UTF-8 berukuran 168.233 byte. Isinya 160 baris berbahasa Indonesia dengan kolom `id`, `name`, `category`, `ingredients`, `steps`, `difficulty`, `time_minutes`, dan `region`. Pembacaan hanya memakai berkas `train.jsonl`. Hitungan 320 baris pada halaman sumber mencakup berkas pembagian lain.
 
-Semua 160 resep memiliki judul, bahan, langkah, dan ID unik. Ekspor memuat 96 masakan utama, 16 pembuka, 24 kue dan camilan, serta 24 minuman, dengan 369 identitas bahan. Lima baris alat dikeluarkan dari bahan. Durasi, tingkat kesulitan, dan daerah asal belum divalidasi dan tidak ditampilkan. Berkas tidak menyediakan foto atau URL resep per baris, sehingga detail menautkan ke revisi dataset. Kartu dan detail memakai foto ilustrasi yang diberi label.
+Semua 160 resep memiliki judul, bahan, langkah, dan ID unik. Ekspor memuat 96 masakan utama, 16 pembuka, 24 kue dan camilan, serta 24 minuman, dengan 369 identitas bahan. Lima baris alat dikeluarkan dari bahan. Durasi, tingkat kesulitan, dan daerah asal belum divalidasi dan tidak ditampilkan. Berkas tidak menyediakan foto atau URL resep per baris, sehingga detail menautkan ke revisi dataset. Foto hidangan dipasangkan lewat ID resep dan dikurasi terpisah dari data resep.
 
 Saat ekspor, spasi dibersihkan dan isi langkah masak dipertahankan. Baris kelompok seperti bumbu halus dipecah berdasarkan struktur sumber, dan `sourceLine` menyimpan baris asal jika berubah. Audit menandai 33 nama untuk tinjauan lanjutan, terutama bahan alternatif dan frasa majemuk. Pemisah di dalam tanda kurung dipertahankan, misalnya takaran telur pada Perkedel Kentang. Nama tidak otomatis digabung ketika maknanya belum jelas. Resep dari penerbit belum diuji dengan memasak ulang.
 
-Foto hero dan tujuh foto ilustrasi di public/food dibuat dengan ImageGen. Foto dipakai ulang untuk kategori pembuka, camilan, minuman, dan variasi masakan utama. Berkas font Bricolage Grotesque dan Plus Jakarta Sans dihosting bersama aplikasi dengan dokumen OFL masing-masing.
+Foto hero dibuat dengan ImageGen untuk dekorasi beranda. Sebanyak 13 resep memiliki foto hidangan dari Wikimedia Commons. Ukuran foto disesuaikan untuk web. Setiap foto mengikuti lisensi berkas asal, dengan atribusi di detail resep. Kartu tanpa foto menampilkan “Foto belum tersedia”. [Daftar sumber foto](../src/features/recipes/photos.ts) Berkas font Bricolage Grotesque dan Plus Jakarta Sans dihosting bersama aplikasi dengan dokumen OFL masing-masing.
 
 ## Ulangi ekspor
 

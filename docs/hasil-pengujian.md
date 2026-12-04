@@ -12,7 +12,7 @@ Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.
 2. Simpan resep, isi dapur, dan daftar belanja. Muat ulang halaman. Coba tambah satu bahan dari resep, tandai item belanja, hapus, lalu urungkan.
 3. Ekspor dan impor cadangan. Coba file impor rusak, catatan browser rusak, dan manifest yang gagal dimuat.
 
-Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440 px. Logo navbar diperiksa pada ukuran HP dan desktop. Uji beranda juga mencakup tombol bahan cepat dan filter kategori yang tetap aktif setelah kembali dari detail. Tes Chrome juga memeriksa bahwa gambar ilustrasi tampil di kartu dan detail. Tes data juga memeriksa kategori yang sempat hilang setelah bahan satu baris dipecah. Favicon dan ikon 48, 180, 192, dan 512 px diperiksa sebagai PNG dengan alpha.
+Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440 px. Logo navbar diperiksa pada ukuran HP dan desktop. Uji beranda juga mencakup tombol bahan cepat dan filter kategori yang tetap aktif setelah kembali dari detail. Tes Chrome juga memeriksa foto Sate Ayam Madura beserta atribusinya, serta kartu Avocado Coffee yang menampilkan status foto belum tersedia. Tes data juga memeriksa kategori yang sempat hilang setelah bahan satu baris dipecah. Favicon dan ikon 48, 180, 192, dan 512 px diperiksa sebagai PNG dengan alpha.
 
 Tema gelap diuji setelah refresh dan saat pindah halaman di HP. Tab kategori bisa digeser tanpa membuat halaman melebar. Escape menutup saran bahan di panel filter, dan pilihan filter tetap berlaku setelah panel ditutup.
 
