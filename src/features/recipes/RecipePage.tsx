@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { BookOpen, ShoppingBasket } from 'lucide-react';
+import { BookOpen, Check, ShoppingBasket, X } from 'lucide-react';
 import { FavoriteButton, RecipeImage } from '../../components/RecipeCard';
 import { webUrl } from '../../lib/dataset';
 import { expandIngredients } from '../recommendations/rank';
@@ -15,8 +15,15 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
   const [params] = useSearchParams();
   const available = expandIngredients(catalog, params.has('bahan') ? params.getAll('bahan') : pantry.map(item => item.ingredientId));
   const source = webUrl(recipe.sourceUrl);
+  const cookingKey = 'temulauk:cooking:v1:' + recipe.id;
   const [mode, setMode] = useState(false);
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(() => {
+    try {
+      const savedStep = Number(sessionStorage.getItem(cookingKey));
+      return Number.isInteger(savedStep) && savedStep > 0 && savedStep < recipe.steps.length ? savedStep : 0;
+    } catch { return 0; }
+  });
+  const [completed, setCompleted] = useState(false);
   const [picking, setPicking] = useState(false);
   const [choices, setChoices] = useState<number[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -27,6 +34,14 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
   useEffect(() => {
     if (mode) stepHeading.current?.focus();
   }, [mode, step]);
+
+  function moveTo(next: number) {
+    setStep(next);
+    try {
+      if (next) sessionStorage.setItem(cookingKey, String(next));
+      else sessionStorage.removeItem(cookingKey);
+    } catch { /* Resume is optional when browser storage is unavailable. */ }
+  }
 
   const byPosition = recipe.ingredients.filter(row => choices.includes(row.position));
   return <section className="wrap interior">
@@ -64,17 +79,29 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
       </section>
       <section className="panel">
         <div className="section-heading"><div><h2>Langkah memasak</h2><p>{recipe.steps.length} langkah</p></div>
-          <button className="button secondary" onClick={() => { setStep(0); setMode(true); }}><BookOpen size={18} />Mode memasak</button></div>
+          <button className="button primary" onClick={() => { setCompleted(false); setMode(true); }}>
+            <BookOpen size={18} />{step ? 'Lanjut memasak' : 'Mode memasak'}</button></div>
+        {completed && <p className="cooking-complete" role="status"><Check size={18} aria-hidden="true" /> Semua langkah selesai.</p>}
         <ol className="steps">{recipe.steps.map(item => <li key={item.position}>{item.instruction}</li>)}</ol>
       </section>
     </div>
-    {mode && <dialog ref={dialog} aria-labelledby="langkah" onClose={() => setMode(false)}>
+    {mode && <dialog className="cooking-dialog" ref={dialog} aria-labelledby="langkah" onClose={() => setMode(false)}>
+      <div className="cooking-header"><p>{recipe.title}</p>
+        <button className="icon-button" aria-label="Tutup mode memasak" onClick={() => dialog.current?.close()}>
+          <X size={20} aria-hidden="true" />
+        </button>
+      </div>
+      <progress value={step + 1} max={recipe.steps.length} aria-label="Progres langkah memasak" />
       <h2 id="langkah" tabIndex={-1} ref={stepHeading}>Langkah {step + 1} dari {recipe.steps.length}</h2>
-      <p>{recipe.steps[step].instruction}</p>
-      <div className="actions">
-        <button className="button secondary" disabled={!step} onClick={() => setStep(step - 1)}>Sebelumnya</button>
-        <button className="button primary" disabled={step + 1 === recipe.steps.length} onClick={() => setStep(step + 1)}>Berikutnya</button>
-        <button className="text-button" onClick={() => dialog.current?.close()}>Tutup</button>
+      <p className="cooking-instruction">{recipe.steps[step].instruction}</p>
+      <div className="cooking-actions">
+        <button className="button secondary" disabled={!step} onClick={() => moveTo(step - 1)}>Sebelumnya</button>
+        {step + 1 < recipe.steps.length ? <button className="button primary" onClick={() => moveTo(step + 1)}>Berikutnya</button>
+          : <button className="button primary" onClick={() => {
+            moveTo(0);
+            setCompleted(true);
+            dialog.current?.close();
+          }}>Selesai</button>}
       </div>
     </dialog>}
   </section>;

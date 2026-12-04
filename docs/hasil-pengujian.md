@@ -16,6 +16,8 @@ Beranda dan detail tidak melebar keluar layar pada 360, 390, 768, 1024, dan 1440
 
 [Beranda desktop](screenshots/beranda-desktop.png) · [Beranda ponsel](screenshots/beranda-ponsel.png) · [Hasil cari](screenshots/hasil.png) · [Detail](screenshots/detail.png) · [Favorit kosong](screenshots/favorit-kosong.png)
 
+Uji fitur terbaru mencakup pencarian nama, batas bahan tambahan, dan lanjutan mode memasak setelah refresh pada tab yang sama.
+
 ## Catatan hasil cari
 
 Jalankan `node scripts/evaluate-recommendations.mjs` untuk membandingkan tiga metode di katalog yang sama. Enam kueri punya resep acuan yang dipilih dari judul dan daftar bahan. Hit@3 menghitung kueri yang punya resep acuan di tiga teratas. MRR memberi bobot lebih tinggi pada resep acuan yang muncul lebih awal.

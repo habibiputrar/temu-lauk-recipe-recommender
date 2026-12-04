@@ -3,7 +3,7 @@ import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { Check, Coffee, CookingPot, Cookie, LayoutGrid, Plus, Salad, Search, SlidersHorizontal, X } from 'lucide-react';
 import { IngredientPicker } from '../../components/IngredientPicker';
 import { RecipeCard } from '../../components/RecipeCard';
-import { expandIngredients, recommend, type Order } from '../recommendations/rank';
+import { expandIngredients, normalizeSearch, recommend, type Order } from '../recommendations/rank';
 import type { Dataset, Favorite, PantryItem } from '../../types/data';
 
 const categories = [
@@ -24,6 +24,10 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
   const selected = [...new Set(params.getAll('bahan'))].filter(id => names.has(id));
   const excluded = [...new Set(params.getAll('hindari'))].filter(id => names.has(id));
   const queried = params.get('cari') === '1' && !!selected.length;
+  const recipeName = (params.get('nama') ?? '').slice(0, 100);
+  const titleWords = normalizeSearch(recipeName).split(' ').filter(Boolean);
+  const budget = queried ? params.get('batas') : null;
+  const maxMissing = budget === '0' || budget === '3' || budget === '5' ? Number(budget) : undefined;
   const order: Order = params.get('urut') === 'tambahan' ? 'missing' : 'relevance';
   const limit = Math.max(9, Math.min(data.recipes.length, Number(params.get('jumlah')) || 9));
   const result = useRef<HTMLHeadingElement>(null);
@@ -46,7 +50,10 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
     if (key !== 'jumlah') next.delete('jumlah');
     if (search !== undefined) {
       if (search) next.set('cari', '1');
-      else next.delete('cari');
+      else {
+        next.delete('cari');
+        next.delete('batas');
+      }
     }
     setParams(next, { replace: true, preventScrollReset: true });
   }
@@ -68,7 +75,10 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
     data.recipes.filter(recipe => !recipe.ingredients.some(row => avoidedIngredients.has(row.ingredientId)))
       .map(recipe => ({ recipe, match: undefined }));
   const category = categories.find(item => item.label === params.get('kategori'))?.label ?? categories[0].label;
-  const filtered = category === categories[0].label ? all : all.filter(item => item.recipe.category === category);
+  const filtered = all.filter(({ recipe, match }) =>
+    (category === categories[0].label || recipe.category === category) &&
+    (!titleWords.length || titleWords.every(word => normalizeSearch(recipe.title).includes(word))) &&
+    (maxMissing === undefined || (match && match.missing.length <= maxMissing)));
   const shown = filtered.slice(0, limit);
   const count = filtered.length;
   const ingredientSuggestions = suggestedIngredients.flatMap(name => {
@@ -118,18 +128,38 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
       <div className="section-heading">
         <div><h2 id="hasil" tabIndex={-1} ref={result}>{queried ? 'Resep yang cocok' : 'Pilihan resep'}</h2>
           <p role="status">{count} resep{queried ? ' · ' + selected.map(id => names.get(id)).join(', ') : ''}</p></div>
-        {queried && <label className="sort">Urutkan
-          <select value={order} onChange={event => update('urut', event.target.value === 'missing' ? ['tambahan'] : [])}>
-            <option value="relevance">Paling cocok</option>
-            <option value="missing">Tambahan bahan paling sedikit</option>
-          </select>
-        </label>}
       </div>
       <div className="recipe-categories" role="group" aria-label="Kategori resep">
         {categories.map(({ label, icon: Icon }, index) => <button type="button" className="recipe-category" key={label}
           aria-pressed={category === label} onClick={() => update('kategori', index ? [label] : [])}>
           <Icon size={18} aria-hidden="true" /><span>{label}</span>
         </button>)}
+      </div>
+      <div className="catalog-controls">
+        <div className="picker catalog-search">
+          <Search size={18} aria-hidden="true" />
+          <label className="sr-only" htmlFor="nama-resep">Cari nama resep</label>
+          <input id="nama-resep" type="text" value={recipeName} placeholder="Cari nama resep" maxLength={100}
+            onChange={event => update('nama', event.target.value ? [event.target.value] : [])} />
+          {recipeName && <button type="button" className="icon-button" aria-label="Hapus nama resep" onClick={() =>
+            update('nama', [])}><X size={17} aria-hidden="true" /></button>}
+        </div>
+        {queried && <div className="catalog-selects">
+          <div className="sort"><label htmlFor="batas-bahan">Bahan tambahan</label>
+            <select id="batas-bahan" value={maxMissing ?? ''} onChange={event => update('batas', event.target.value ? [event.target.value] : [])}>
+              <option value="">Bebas</option>
+              <option value="0">Semua bahan tersedia</option>
+              <option value="3">Maksimal 3 bahan</option>
+              <option value="5">Maksimal 5 bahan</option>
+            </select>
+          </div>
+          <div className="sort"><label htmlFor="urut-resep">Urutkan</label>
+            <select id="urut-resep" value={order} onChange={event => update('urut', event.target.value === 'missing' ? ['tambahan'] : [])}>
+              <option value="relevance">Paling cocok</option>
+              <option value="missing">Tambahan bahan paling sedikit</option>
+            </select>
+          </div>
+        </div>}
       </div>
       <details className="filter" open={excluded.length ? true : undefined}>
         <summary><SlidersHorizontal size={17} /> Bahan yang dihindari{excluded.length ? ' (' + excluded.length + ')' : ''}</summary>
@@ -144,9 +174,15 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
         match={match} names={names} saved={favorites.some(item => item.recipeId === recipe.id)} toggle={toggle} />)}</div>
         : <div className="empty"><CookingPot size={34} /><p>{queried && stapleOnly
           ? 'Tambahkan bahan utama seperti telur, tempe, atau sayuran.'
+          : titleWords.length ? 'Tidak ada resep dengan nama itu pada hasil ini.'
+          : maxMissing !== undefined ? 'Belum ada resep yang memenuhi batas bahan tambahan.'
           : category === categories[0].label ? 'Belum ada resep yang cocok. Coba ubah pilihan bahan.' : 'Tidak ada resep di kategori ini dengan filter yang dipilih.'}</p>
-          {category !== categories[0].label && <button type="button" className="button secondary" onClick={() =>
-            update('kategori', [])}>Lihat semua kategori</button>}</div>}
+          <div className="actions">
+            {titleWords.length > 0 && <button type="button" className="button secondary" onClick={() => update('nama', [])}>Hapus pencarian nama</button>}
+            {maxMissing !== undefined && <button type="button" className="button secondary" onClick={() => update('batas', [])}>Tampilkan semua jumlah bahan</button>}
+            {category !== categories[0].label && <button type="button" className="button secondary" onClick={() =>
+              update('kategori', [])}>Lihat semua kategori</button>}
+          </div></div>}
       {limit < count && <div className="load-more"><button className="button secondary" onClick={() =>
         update('jumlah', [String(limit + 9)])}>Muat lagi</button></div>}
     </section>

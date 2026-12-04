@@ -70,6 +70,12 @@ button:disabled{opacity:.55;cursor:default}
 select,.editor input{border:1px solid var(--line);border-radius:9px;background:#fff;color:#25151a;min-height:44px;padding:.45rem .65rem;max-width:100%}
 .filter{margin-bottom:1.1rem}
 .recipe-categories{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.45rem}
+.catalog-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;margin:.9rem 0 .25rem}
+.catalog-search{flex:1 1 250px;max-width:440px}
+.catalog-search .icon-button{border:0;background:transparent;margin-right:-.5rem}
+.catalog-selects{display:flex;flex-wrap:wrap;gap:.7rem}
+.catalog-selects .sort{min-width:0}
+.catalog-selects select{width:100%}
 .recipe-category{color:var(--ink);background:white;border-color:var(--line);font-size:.9rem}
 .recipe-category:hover{background:var(--soft)}
 .recipe-category[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
@@ -115,6 +121,14 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red);flex:none}
 dialog{max-width:min(540px,100% - 32px);border:1px solid var(--line);border-radius:16px;padding:1.4rem;color:inherit}
 dialog::backdrop{background:#23020bd9}
 dialog p{margin:1rem 0 1.4rem}
+.cooking-dialog{width:min(580px,100% - 28px);max-width:none;padding:clamp(1rem,4vw,2rem)}
+.cooking-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.cooking-header p{margin:0;color:var(--muted);font-size:.95rem;font-weight:700}
+.cooking-dialog progress{display:block;width:100%;height:.6rem;margin-bottom:1.2rem;accent-color:var(--red)}
+.cooking-instruction{font-size:clamp(1.06rem,2.5vw,1.3rem);min-height:6rem}
+.cooking-actions{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+.cooking-actions .button{padding-inline:.5rem}
+.cooking-complete{display:flex;align-items:center;gap:.5rem;color:#24502a;margin-bottom:1rem}
 .editor{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap}
 .editor>label{flex:1 1 135px;min-width:0}
 .editor strong{align-self:center}
@@ -157,6 +171,8 @@ dialog p{margin:1rem 0 1.4rem}
  .quick-ingredient svg,.recipe-category svg{display:none}
  .recipe-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
  .recipe-category{line-height:1.2;text-align:center;padding-inline:.31rem}
+ .catalog-controls,.catalog-search,.catalog-selects{width:100%;max-width:none}
+ .catalog-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .search-row{gap:7px}
  .search-row .button{padding-inline:.65rem;font-size:.92rem}
  .search-row .button svg{display:none}
