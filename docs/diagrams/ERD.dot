@@ -1,0 +1,22 @@
+digraph ERD {
+graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.7, ranksep=0.9, fontname="Arial", label="ERD Temu Lauk", labelloc=t, fontsize=22];
+node [shape=record, fontname="Arial", fontsize=12, color="black", style=filled, fillcolor="white", margin="0.16,0.1"];
+edge [fontname="Arial", fontsize=10, dir=none];
+subgraph cluster_static { label="Data resep"; fontsize=14; margin=30; style=dashed; color=gray;
+RECIPE [label="{RECIPE|id PK\ltitle\lcategory?\lsourceUrl?\limageUrl?\l}"];
+INGREDIENT [label="{INGREDIENT|id PK\lname\laliases[]\l}"];
+RECIPE_INGREDIENT [label="{RECIPE_INGREDIENT|recipeId PK, FK\lposition PK\lingredientId FK\lquantityText\loriginalText\l}"];
+RECIPE_STEP [label="{RECIPE_STEP|recipeId PK, FK\lposition PK\linstruction\l}"];
+}
+subgraph cluster_local { label="Data lokal perangkat"; fontsize=14; margin=30; style=dashed; color=gray;
+FAVORITE [label="{FAVORITE|recipeId PK, FK\lsavedAt\l}"];
+PANTRY_ITEM [label="{PANTRY_ITEM|ingredientId PK, FK\lquantityText?\lupdatedAt\l}"];
+SHOPPING_ITEM [label="{SHOPPING_ITEM|id PK\lingredientId FK?\llabel\lquantityText?\lchecked\lcreatedAt\l}"];
+}
+RECIPE -> RECIPE_INGREDIENT [taillabel="1", headlabel="1..*", labeldistance=2.3];
+INGREDIENT -> RECIPE_INGREDIENT [taillabel="1", headlabel="0..*", labeldistance=2.3];
+RECIPE -> RECIPE_STEP [taillabel="1", headlabel="1..*", labeldistance=2.3];
+RECIPE -> FAVORITE [taillabel="1", headlabel="0..1", labeldistance=2.3];
+INGREDIENT -> PANTRY_ITEM [taillabel="1", headlabel="0..1", labeldistance=2.3];
+INGREDIENT -> SHOPPING_ITEM [taillabel="0..1", headlabel="0..*", labeldistance=2.3];
+}

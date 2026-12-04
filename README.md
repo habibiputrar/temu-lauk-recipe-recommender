@@ -1,19 +1,24 @@
 # Temu Lauk
 
-Temu Lauk membantu mencari inspirasi masakan berdasarkan bahan yang tersedia di rumah. Pengguna memilih bahan, melihat rekomendasi resep, dan menyimpan resep favorit.
+Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Pilih bahan, lihat resep yang cocok, lalu ikuti langkah memasaknya.
 
-Proyek sedang dalam tahap perancangan. Aplikasi, dataset, dan model rekomendasi belum tersedia.
+Proyek ini masih dalam tahap perancangan. Repo berisi struktur folder, aset logo, dan rancangan aplikasi. Dataset dan aplikasi web belum ditambahkan.
 
-## Dokumentasi
+## Isi repo
 
-- [Struktur folder](docs/struktur-folder.md)
-- [Rancangan aplikasi](docs/rancangan-aplikasi.md)
-- [ERD](docs/diagrams/ERD.md)
-- [Kamus data](docs/kamus-data.md)
-- [Alur aplikasi](docs/diagrams/alur-aplikasi.md)
+| Folder | Isi |
+| --- | --- |
+| `src/` | Tempat kode aplikasi web |
+| `public/` | Logo, ikon, dan data yang akan dibaca aplikasi |
+| `data/` | Dataset asli dan hasil pengolahan |
+| `notebooks/` | Eksperimen rekomendasi dan evaluasi |
+| `scripts/` | Pengolahan dan ekspor data |
+| `docs/` | Rancangan fitur, ERD, alur, dan catatan desain |
 
-## Rencana implementasi
+## Rancangan
 
-Web menggunakan React, TypeScript, dan Vite. Data resep disiapkan sebagai JSON sebelum deployment. Pencarian dan pemeringkatan resep berjalan di browser, sedangkan koleksi disimpan menggunakan localStorage.
+[Struktur folder](docs/struktur-folder.md) · [Fitur aplikasi](docs/rancangan-aplikasi.md) · [ERD](docs/diagrams/ERD.md) · [Kamus data](docs/kamus-data.md) · [Alur penggunaan](docs/diagrams/alur-aplikasi.md)
 
-Pemeringkatan awal memakai kecocokan bahan. TF-IDF dan cosine similarity disiapkan sebagai eksperimen pembanding setelah dataset tersedia. Hasil evaluasi akan dicatat berdasarkan eksperimen yang benar-benar dijalankan.
+Web direncanakan memakai React, TypeScript, dan Vite. Resep disiapkan sebagai data statis. Favorit, isi dapur, dan daftar belanja disimpan di browser pengguna.
+
+Rekomendasi akan membandingkan bahan pengguna dengan bahan resep. Kecocokan bahan menjadi baseline, kemudian dibandingkan dengan TF-IDF dan cosine similarity. Hasilnya belum diuji.
