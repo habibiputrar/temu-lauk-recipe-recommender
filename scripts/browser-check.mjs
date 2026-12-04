@@ -11,6 +11,7 @@ const browser = await chromium.launch(process.env.TEMULAUK_BROWSER
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 950 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
+  const primaryNav = page.getByRole('navigation', { name: 'Navigasi utama', exact: true });
   const errors = [];
   const responses = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -50,10 +51,10 @@ try {
   await page.screenshot({ path: screenshots + '/beranda-gelap-desktop.png', animations: 'disabled' });
   await page.setViewportSize({ width: 390, height: 850 });
   await page.screenshot({ path: screenshots + '/beranda-gelap-ponsel.png', animations: 'disabled' });
-  await page.getByRole('link', { name: 'Favorit', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Favorit', exact: true }).click();
   await page.getByRole('heading', { name: 'Resep favorit', exact: true }).waitFor();
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
-  await page.getByRole('link', { name: 'Cari', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Cari', exact: true }).click();
   await page.getByRole('group', { name: 'Kategori resep' }).getByRole('button', { name: 'Minuman', exact: true }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'tab ponsel');
   await page.getByRole('button', { name: 'Semua resep', exact: true }).click();
@@ -164,13 +165,13 @@ try {
   await page.getByRole('heading', { name: title, exact: true }).waitFor();
   await page.getByRole('button', { name: 'Hapus favorit ' + title }).waitFor();
 
-  await page.getByRole('link', { name: 'Favorit', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Favorit', exact: true }).click();
   await page.getByRole('heading', { name: title, exact: true }).waitFor();
   await page.getByRole('button', { name: 'Hapus favorit ' + title }).click();
   await page.getByText('Belum ada resep yang disimpan.').waitFor();
   await page.screenshot({ path: screenshots + '/favorit-kosong.png', animations: 'disabled' });
 
-  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
   await page.getByRole('combobox', { name: 'Tambah bahan ke isi dapur' }).fill('tempe');
   await page.getByRole('option', { name: 'tempe', exact: true }).click();
   await page.getByLabel('Jumlah (opsional)').fill('1 papan');
@@ -181,7 +182,7 @@ try {
   await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
   await page.getByRole('button', { name: 'Hapus tempe', exact: true }).waitFor();
 
-  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Belanja', exact: true }).click();
   await page.getByRole('heading', { name: 'Daftar belanja', exact: true }).waitFor();
   assert.equal(await page.getByRole('checkbox').count(), 1);
   await page.getByLabel('Nama bahan').fill('Jeruk untuk sarapan');
@@ -195,22 +196,22 @@ try {
   await page.getByRole('heading', { name: 'Sudah dibeli' }).waitFor();
 
   assert.equal(await page.getByRole('contentinfo').getByText('Cadangan data', { exact: true }).count(), 0);
-  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
   await page.getByText('Cadangan data', { exact: true }).click();
   const exported = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Ekspor JSON' }).click();
   const download = await exported;
   const buffer = await readFile(await download.path());
   assert.equal(JSON.parse(buffer).shoppingList.length, 2);
-  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Belanja', exact: true }).click();
   await page.getByRole('button', { name: 'Hapus Jeruk untuk sarapan' }).click();
-  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
   await page.getByText('Cadangan data', { exact: true }).click();
   await page.getByLabel('Impor cadangan').setInputFiles({ name: 'rusak.json', mimeType: 'application/json', buffer: Buffer.from('{') });
   await page.getByText('Cadangan tidak valid atau versinya tidak didukung.').waitFor();
   await page.getByLabel('Impor cadangan').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer });
   await page.getByRole('button', { name: 'Ganti catatan' }).click();
-  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
+  await primaryNav.getByRole('link', { name: 'Belanja', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Jeruk untuk sarapan sudah dibeli' }).waitFor();
 
   const storagePage = await context.newPage();
@@ -229,6 +230,31 @@ try {
   await failed.unroute('**/data/manifest.json');
   await failed.getByRole('button', { name: 'Coba lagi' }).click();
   await failed.getByRole('heading', { name: 'Pilihan resep' }).waitFor();
+
+  const footer = page.getByRole('contentinfo');
+  const footerNav = footer.getByRole('navigation', { name: 'Navigasi footer' });
+  const routes = [
+    ['Isi Dapur', '/isi-dapur', 'Isi dapur'],
+    ['Favorit', '/favorit', 'Resep favorit'],
+    ['Belanja', '/belanja', 'Daftar belanja'],
+    ['Cari Resep', '/', 'Pilihan resep'],
+  ];
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    for (const [label, path, heading] of routes) {
+      await footerNav.getByRole('link', { name: label, exact: true }).click();
+      await page.waitForURL(url => url.pathname === path);
+      await page.getByRole('heading', { name: heading, exact: true }).waitFor();
+    }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    assert.equal(await footer.getByText('© ' + new Date().getFullYear() + ' Temu Lauk').count(), 1);
+    assert.equal(await footerNav.getByRole('link').count(), 4);
+    if (width === 390) {
+      const copyright = await footer.locator('.footer-copyright').boundingBox();
+      const mobileNav = await primaryNav.boundingBox();
+      assert.ok(copyright.y + copyright.height <= mobileNav.y, 'footer clear of fixed mobile nav');
+    }
+  }
 
   assert.deepEqual(errors, []);
   assert.deepEqual(responses.filter(response => response.status >= 400), []);

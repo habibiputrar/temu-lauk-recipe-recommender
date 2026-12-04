@@ -120,7 +120,7 @@ export function App() {
 
   return <>
     <a href="#konten" className="skip">Lewati ke konten</a>
-    <header id="atas" className="header" tabIndex={-1}><div className="wrap header-inner">
+    <header className="header"><div className="wrap header-inner">
       <Link to="/" className="logo"><img src={logo} width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
       <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
@@ -152,11 +152,16 @@ export function App() {
     </main>
     <footer className="footer">
       <div className="wrap footer-inner">
-        <img className="footer-logo" src={logo} width="518" height="153" alt="Temu Lauk" />
-        <div className="footer-links">
-          <a href="/data/NOTICE.txt">Atribusi resep</a>
-          <a href="#atas">Kembali ke atas</a>
+        <div className="footer-top">
+          <div className="footer-brand">
+            <img className="footer-logo" src="/brand/logo-horizontal-dark.png" width="518" height="153" alt="Temu Lauk" />
+            <p>Cari resep dari bahan yang ada.</p>
+          </div>
+          <nav className="footer-nav" aria-label="Navigasi footer">
+            {navigation.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
+          </nav>
         </div>
+        <p className="footer-copyright">© {new Date().getFullYear()} Temu Lauk</p>
       </div>
     </footer>
     <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>
