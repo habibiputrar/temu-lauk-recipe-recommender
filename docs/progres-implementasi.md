@@ -10,6 +10,6 @@
 
 - Tambahkan favorit, isi dapur, daftar belanja, dan cadangan JSON. Data disimpan di browser dan bisa dibuka lagi setelah refresh.
 - Uji pencarian sampai belanja di Chrome. Perbaiki logo yang terpotong dan kategori resep yang sempat hilang saat ekspor.
-- Siapkan build statis dan pengaturan Vercel. Deploy dan uji URL publik tinggal menunggu akses proyek hosting.
+- Hubungkan repo GitHub ke Vercel dan terbitkan build dari branch main. Uji pencarian, detail, dan catatan di [temu-lauk.vercel.app](https://temu-lauk.vercel.app).
 
 Pembagian ini menjelaskan urutan pekerjaan. Tanggal uji yang tercatat ada di [catatan pengujian](hasil-pengujian.md).

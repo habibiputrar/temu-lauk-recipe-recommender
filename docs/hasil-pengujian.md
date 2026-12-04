@@ -28,4 +28,6 @@ Pemeriksaan ini melihat jumlah bahan yang cocok dan bahan tambahan di tiga hasil
 
 Beranda membuat 10 request awal. JS 292,62 kB (92,71 kB gzip), CSS 10,56 kB (3,29 kB gzip), dan katalog 458.448 byte (72.365 byte gzip). Dari 100 kali pengulangan di Node.js, rata-rata parsing katalog 2,18 ms dan pencarian yang memberi hasil 0,12–0,23 ms. Mesin pencarian masih cukup dijalankan di thread utama pada ukuran data ini.
 
-Browser lain, pembaca layar, waktu dan memori pada perangkat fisik, kompresi server, dan URL publik belum diuji.
+Tes browser yang sama juga lulus di [situs produksi](https://temu-lauk.vercel.app) pada 4 Desember 2026. Akses langsung ke detail berhasil dan Chrome tidak mencatat error JavaScript.
+
+Browser lain, pembaca layar, waktu dan memori pada perangkat fisik, serta kompresi server belum diuji.

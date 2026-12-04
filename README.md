@@ -2,6 +2,8 @@
 
 Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang ada di rumah. Pilih bahan, lihat apa yang masih kurang, lalu buka resepnya. Resep favorit, isi dapur, dan daftar belanja disimpan di browser. Catatan bisa diekspor dan diimpor lewat file JSON.
 
+[Buka Temu Lauk](https://temu-lauk.vercel.app)
+
 ## Menjalankan proyek
 
 Pakai Node.js 22.12+ atau 24.
