@@ -1,25 +1,23 @@
 # Temu Lauk
 
-Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Pilih bahan, saring yang ingin dihindari, lalu buka resep dan ikuti langkah memasaknya.
+Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang ada di rumah. Pilih bahan, lihat apa yang masih kurang, lalu buka resepnya. Resep favorit, isi dapur, dan daftar belanja disimpan di browser. Catatan bisa diekspor dan diimpor lewat file JSON.
 
-Simpan resep favorit, catat isi dapur, dan susun daftar belanja dari resep atau bahan pilihanmu. Catatan tersimpan di browser ini dan bisa dicadangkan sebagai file JSON.
+## Menjalankan proyek
 
-## Jalankan di komputer
-
-Gunakan Node.js 22.12+ atau 24. Python diperlukan untuk ekspor dataset dan uji kesetaraan model.
+Pakai Node.js 22.12+ atau 24.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Jalankan `npm run build` untuk menghasilkan `dist/`. Periksa hasilnya dengan `npm run preview`. Di Windows PowerShell yang membatasi skrip, gunakan `npm.cmd`.
+Pakai `npm run build` untuk membuat folder `dist/` dan `npm run preview` untuk mencobanya. Kalau PowerShell memblokir skrip npm, pakai `npm.cmd`. Python diperlukan untuk mengolah data dan menjalankan tes pembanding.
 
-## Data dan dokumentasi
+## Dokumentasi
 
-Resep bersumber dari dataset Resep Masakan Indonesia oleh LorthGyu, dengan lisensi MIT yang dinyatakan penerbit. [Dataset sumber](https://huggingface.co/datasets/LorthGyu/indonesian-recipes) · [Atribusi](public/data/NOTICE.txt)
+Aplikasi memakai 160 resep dari dataset LorthGyu yang berlisensi MIT. [Dataset](https://huggingface.co/datasets/LorthGyu/indonesian-recipes) · [Atribusi](public/data/NOTICE.txt)
 
-- [Sumber data dan cara ekspor](docs/sumber-data.md)
-- [Hasil pengujian](docs/hasil-pengujian.md)
-- [Progres implementasi](docs/progres-implementasi.md)
+- [Data resep dan cara ekspor](docs/sumber-data.md)
+- [Pembagian kerja dua minggu](docs/progres-implementasi.md)
+- [Catatan uji dan screenshot](docs/hasil-pengujian.md)
 - [Struktur folder](docs/struktur-folder.md) · [Kamus data](docs/kamus-data.md) · [ERD](docs/diagrams/ERD.md)
