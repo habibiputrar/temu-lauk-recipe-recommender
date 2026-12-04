@@ -247,7 +247,7 @@ try {
       await page.getByRole('heading', { name: heading, exact: true }).waitFor();
     }
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    assert.equal(await footer.getByText('© ' + new Date().getFullYear() + ' Temu Lauk').count(), 1);
+    assert.equal(await footer.getByText('© ' + new Date().getFullYear() + ' Temu Lauk. All Rights Reserved.', { exact: true }).count(), 1);
     assert.equal(await footerNav.getByRole('link').count(), 4);
     if (width === 390) {
       const copyright = await footer.locator('.footer-copyright').boundingBox();

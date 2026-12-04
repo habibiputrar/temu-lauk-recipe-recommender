@@ -161,7 +161,7 @@ export function App() {
             {navigation.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
           </nav>
         </div>
-        <p className="footer-copyright">© {new Date().getFullYear()} Temu Lauk</p>
+        <p className="footer-copyright">© {new Date().getFullYear()} Temu Lauk. All Rights Reserved.</p>
       </div>
     </footer>
     <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>
