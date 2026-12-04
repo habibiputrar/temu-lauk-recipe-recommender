@@ -1,3 +1,5 @@
-# Data untuk web
+# Data produksi
 
-Belum ada data resep di folder ini. Nantinya folder ini berisi hasil ekspor yang sudah lolos validasi sumber, hubungan ID, dan format. File pada folder publik dapat diunduh pengunjung.
+`manifest.json` menunjuk ke katalog berversi. Katalog menyimpan resep, kosakata bahan, IDF, dan norma untuk perhitungan di browser. Atribusi tersedia di `NOTICE.txt`.
+
+[Lihat sumber dan langkah ekspor](../../docs/sumber-data.md).
