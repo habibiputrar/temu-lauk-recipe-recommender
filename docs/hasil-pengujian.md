@@ -2,9 +2,9 @@
 
 Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.js 24.22.3, npm 11.19.1, dan Python 3.15.2.
 
-- `npm test` — 6 tes lulus, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
-- `npm run build` — lulus. Vite mencatat peringatan `use client` dari dependensi.
-- `node scripts/browser-check.mjs` — lulus di build lokal. Tidak ada error JavaScript atau respons aset gagal pada alur normal.
+- `npm test` meluluskan 6 tes, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
+- `npm run build` lulus. Vite mencatat peringatan `use client` dari dependensi.
+- `node scripts/browser-check.mjs` lulus di build lokal. Tidak ada error JavaScript atau respons aset gagal pada alur normal.
 
 ## Yang dicoba di Chrome
 
