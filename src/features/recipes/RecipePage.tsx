@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { BookOpen, ShoppingBasket } from 'lucide-react';
+import { FavoriteButton, RecipeImage } from '../../components/RecipeCard';
+import { webUrl } from '../../lib/dataset';
+import type { PantryItem, Recipe } from '../../types/data';
+
+export function RecipePage({ recipe, saved, pantry, toggle, addShopping }: {
+  recipe: Recipe; saved: boolean; pantry: PantryItem[]; toggle: (id: string) => void;
+  addShopping: (items: Recipe['ingredients']) => void;
+}) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const available = new Set(params.has('bahan') ? params.getAll('bahan') : pantry.map(item => item.ingredientId));
+  const source = webUrl(recipe.sourceUrl);
+  const [mode, setMode] = useState(false);
+  const [step, setStep] = useState(0);
+  const [picking, setPicking] = useState(false);
+  const [choices, setChoices] = useState<number[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const stepHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (mode && dialog.current && !dialog.current.open) dialog.current.showModal();
+  }, [mode]);
+  useEffect(() => {
+    if (mode) stepHeading.current?.focus();
+  }, [mode, step]);
+
+  const byPosition = recipe.ingredients.filter(row => choices.includes(row.position));
+  return <section className="wrap interior">
+    {location.state?.from
+      ? <button className="back-link text-button" onClick={() => navigate(-1)}>Kembali</button>
+      : <Link className="back-link" to={'/' + location.search}>Kembali</Link>}
+    <div className="detail-header">
+      <div><h1>{recipe.title}</h1>
+        {source && <p><a href={source} target="_blank" rel="noreferrer">Sumber resep · LorthGyu</a>
+          {' · '}<a href="/data/NOTICE.txt">Lisensi dan atribusi</a></p>}
+      </div>
+      <FavoriteButton recipe={recipe} saved={saved} toggle={toggle} />
+    </div>
+    {recipe.imageUrl && <RecipeImage recipe={recipe} />}
+    <div className="detail-grid">
+      <section className="panel">
+        <h2>Bahan</h2>
+        <ul className="ingredient-lines">{recipe.ingredients.map(row => <li key={row.position}>{row.originalText}
+          {available.has(row.ingredientId) && <span className="available">Tersedia</span>}</li>)}</ul>
+        {recipe.ingredients.some(row => !available.has(row.ingredientId)) && <button className="button secondary" onClick={() => {
+          setChoices(recipe.ingredients.filter(row => !available.has(row.ingredientId)).map(row => row.position));
+          setPicking(!picking);
+        }}><ShoppingBasket size={18} />Pilih bahan untuk belanja</button>}
+        {picking && <fieldset className="shopping-choice"><legend>Bahan yang belum ada</legend>
+          {recipe.ingredients.filter(row => !available.has(row.ingredientId)).map(row =>
+            <label className="check-row" key={row.position}><input type="checkbox" checked={choices.includes(row.position)}
+              onChange={event => setChoices(event.target.checked ? [...choices, row.position] : choices.filter(value => value !== row.position))} />
+              {row.originalText}</label>)}
+          <button className="button primary" disabled={!choices.length} onClick={() => {
+            addShopping(byPosition);
+            setPicking(false);
+          }}>Tambahkan ke belanja</button>
+        </fieldset>}
+      </section>
+      <section className="panel">
+        <div className="section-heading"><h2>Langkah memasak</h2>
+          <button className="button secondary" onClick={() => { setStep(0); setMode(true); }}><BookOpen size={18} />Mode memasak</button></div>
+        <ol className="steps">{recipe.steps.map(item => <li key={item.position}>{item.instruction}</li>)}</ol>
+      </section>
+    </div>
+    {mode && <dialog ref={dialog} aria-labelledby="langkah" onClose={() => setMode(false)}>
+      <h2 id="langkah" tabIndex={-1} ref={stepHeading}>Langkah {step + 1} dari {recipe.steps.length}</h2>
+      <p>{recipe.steps[step].instruction}</p>
+      <div className="actions">
+        <button className="button secondary" disabled={!step} onClick={() => setStep(step - 1)}>Sebelumnya</button>
+        <button className="button primary" disabled={step + 1 === recipe.steps.length} onClick={() => setStep(step + 1)}>Berikutnya</button>
+        <button className="text-button" onClick={() => dialog.current?.close()}>Tutup</button>
+      </div>
+    </dialog>}
+  </section>;
+}

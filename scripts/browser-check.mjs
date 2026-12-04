@@ -1,0 +1,146 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const origin = process.env.TEMULAUK_URL ?? 'http://127.0.0.1:4173';
+const screenshots = process.env.TEMULAUK_SCREENSHOTS ?? 'data/processed/screenshots';
+await mkdir(screenshots, { recursive: true });
+const browser = await chromium.launch(process.env.TEMULAUK_BROWSER
+  ? { executablePath: process.env.TEMULAUK_BROWSER }
+  : {});
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  const responses = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.url().startsWith(origin)) responses.push({ url: response.url(), status: response.status() });
+  });
+  await page.goto(origin);
+  await page.getByRole('heading', { name: 'Pilihan resep' }).waitFor();
+  await page.locator('.recipe-card').first().waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const initialRequests = responses.length;
+  await page.screenshot({ path: screenshots + '/beranda-desktop.png', animations: 'disabled' });
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'beranda ' + width);
+    if (width === 390) await page.screenshot({ path: screenshots + '/beranda-ponsel.png', animations: 'disabled' });
+  }
+
+  const input = page.getByRole('combobox', { name: 'Bahan yang tersedia' });
+  await input.fill('tahu');
+  await input.press('Escape');
+  assert.equal(await input.getAttribute('aria-expanded'), 'false');
+  await input.press('ArrowDown');
+  await input.press('Enter');
+  await page.getByRole('button', { name: 'Hapus tahu', exact: true }).waitFor();
+  await input.fill('telur');
+  await page.getByRole('option', { name: 'telur', exact: true }).click();
+  await page.getByRole('button', { name: 'Cari resep', exact: true }).click();
+  await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
+  assert.ok(await page.locator('.match').first().isVisible());
+  await page.getByLabel('Urutkan').selectOption('missing');
+  await page.locator('.filter summary').click();
+  await page.getByRole('combobox', { name: 'Bahan yang dihindari' }).fill('terasi');
+  await page.getByRole('option', { name: 'terasi', exact: true }).click();
+  await page.getByRole('button', { name: 'Hapus filter terasi' }).waitFor();
+  const searchUrl = page.url();
+  await page.screenshot({ path: screenshots + '/hasil.png', animations: 'disabled' });
+  const firstCard = page.locator('.recipe-card').first();
+  const title = await firstCard.getByRole('heading').innerText();
+  await firstCard.getByRole('button', { name: /Simpan favorit/ }).click();
+  assert.equal(page.url(), searchUrl);
+  await firstCard.getByRole('link').click();
+  await page.getByRole('heading', { name: title, exact: true }).waitFor();
+  const detailUrl = page.url();
+  await page.screenshot({ path: screenshots + '/detail.png', animations: 'disabled' });
+  for (const width of [360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'detail ' + width);
+  }
+  await page.getByRole('button', { name: 'Mode memasak' }).click();
+  await page.getByRole('heading', { name: /Langkah 1 dari/ }).waitFor();
+  await page.getByRole('button', { name: 'Berikutnya' }).click();
+  await page.getByRole('heading', { name: /Langkah 2 dari/ }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'hidden' });
+  const pickShopping = page.getByRole('button', { name: 'Pilih bahan untuk belanja' });
+  await pickShopping.click();
+  const boxes = page.getByRole('group', { name: 'Bahan yang belum ada' }).getByRole('checkbox');
+  for (let i = 1; i < await boxes.count(); i++) await boxes.nth(i).uncheck();
+  await page.getByRole('button', { name: 'Tambahkan ke belanja' }).click();
+  await page.getByRole('button', { name: 'Kembali' }).click();
+  await page.waitForURL(searchUrl);
+  await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
+  await page.goto(detailUrl);
+  await page.getByRole('heading', { name: title, exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Hapus favorit ' + title }).waitFor();
+
+  await page.getByRole('link', { name: 'Favorit', exact: true }).click();
+  await page.getByRole('heading', { name: title, exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Hapus favorit ' + title }).click();
+  await page.getByText('Belum ada resep yang disimpan.').waitFor();
+  await page.screenshot({ path: screenshots + '/favorit-kosong.png', animations: 'disabled' });
+
+  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Tambah bahan ke isi dapur' }).fill('tempe');
+  await page.getByRole('option', { name: 'tempe', exact: true }).click();
+  await page.getByLabel('Jumlah (opsional)').fill('1 papan');
+  await page.getByRole('button', { name: 'Tambahkan', exact: true }).click();
+  await page.reload();
+  await page.getByText('1 papan', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Cari resep dari isi dapur' }).click();
+  await page.getByRole('heading', { name: 'Resep yang cocok' }).waitFor();
+  await page.getByRole('button', { name: 'Hapus tempe', exact: true }).waitFor();
+
+  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
+  assert.equal(await page.getByRole('checkbox').count(), 1);
+  await page.getByLabel('Nama bahan').fill('Jeruk untuk sarapan');
+  await page.getByLabel('Jumlah (opsional)').fill('3 buah');
+  await page.getByRole('button', { name: 'Tambahkan', exact: true }).click();
+  await page.getByRole('checkbox', { name: 'Jeruk untuk sarapan sudah dibeli' }).check();
+  await page.reload();
+  await page.getByRole('heading', { name: 'Sudah dibeli' }).waitFor();
+  await page.getByRole('button', { name: 'Hapus yang selesai' }).click();
+  await page.getByRole('button', { name: 'Urungkan' }).click();
+  await page.getByRole('heading', { name: 'Sudah dibeli' }).waitFor();
+
+  await page.getByText('Cadangan data', { exact: true }).click();
+  const exported = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Ekspor JSON' }).click();
+  const download = await exported;
+  const buffer = await readFile(await download.path());
+  assert.equal(JSON.parse(buffer).shoppingList.length, 2);
+  await page.getByRole('button', { name: 'Hapus Jeruk untuk sarapan' }).click();
+  await page.getByLabel('Impor cadangan').setInputFiles({ name: 'rusak.json', mimeType: 'application/json', buffer: Buffer.from('{') });
+  await page.getByText('Cadangan tidak valid atau versinya tidak didukung.').waitFor();
+  await page.getByLabel('Impor cadangan').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer });
+  await page.getByRole('button', { name: 'Ganti catatan' }).click();
+  await page.getByRole('checkbox', { name: 'Jeruk untuk sarapan sudah dibeli' }).waitFor();
+
+  const storagePage = await context.newPage();
+  await storagePage.addInitScript(() => localStorage.setItem('temulauk:notes:v1', '{'));
+  await storagePage.goto(origin + '/belanja');
+  await storagePage.getByRole('alert').filter({ hasText: 'Catatan lama tidak bisa dibaca' }).waitFor();
+  await storagePage.getByLabel('Nama bahan').fill('Beras');
+  await storagePage.getByRole('button', { name: 'Tambahkan', exact: true }).click();
+  await storagePage.getByRole('checkbox', { name: 'Beras sudah dibeli' }).waitFor();
+  assert.equal(await storagePage.evaluate(() => localStorage.getItem('temulauk:notes:v1')), '{');
+
+  const failed = await browser.newPage();
+  await failed.route('**/data/manifest.json', route => route.fulfill({ status: 503 }));
+  await failed.goto(origin);
+  await failed.getByText('Resep belum bisa dimuat. Coba lagi.').waitFor();
+  await failed.unroute('**/data/manifest.json');
+  await failed.getByRole('button', { name: 'Coba lagi' }).click();
+  await failed.getByRole('heading', { name: 'Pilihan resep' }).waitFor();
+
+  assert.deepEqual(errors, []);
+  assert.deepEqual(responses.filter(response => response.status >= 400), []);
+  console.log(JSON.stringify({ initialRequests, testedWidths: [360, 390, 768, 1024, 1440],
+    browser: browser.version(), pageErrors: errors.length, screenshots }));
+} finally {
+  await browser.close();
+}

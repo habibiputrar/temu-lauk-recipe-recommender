@@ -1,6 +1,6 @@
 # Kamus data
 
-Model ini adalah rancangan kontrak data. Dataset belum dipetakan ke skema ini. Tanda `?` berarti boleh kosong. Semua ID berupa string stabil, bukan posisi baris yang berubah setelah pengurutan.
+Model ini menjelaskan kontrak data yang dipakai aplikasi. Tanda `?` berarti boleh kosong. Semua ID berupa string stabil, bukan posisi baris yang berubah setelah pengurutan.
 
 | Entitas | Atribut | Keterangan |
 | --- | --- | --- |
@@ -15,7 +15,8 @@ Model ini adalah rancangan kontrak data. Dataset belum dipetakan ke skema ini. T
 | RecipeIngredient | recipeId, position | Kunci gabungan; satu baris bahan pada resep |
 | RecipeIngredient | ingredientId | Rujukan bahan baku |
 | RecipeIngredient | quantityText | Takaran asli, misalnya “secukupnya” |
-| RecipeIngredient | originalText | Baris bahan asli untuk pemeriksaan |
+| RecipeIngredient | originalText | Teks bahan setelah pembersihan spasi |
+| RecipeIngredient | sourceLine? | Baris sumber jika teks bahan dipisah dari satu kelompok |
 | RecipeStep | recipeId, position | Kunci gabungan; posisi dimulai dari 1 |
 | RecipeStep | instruction | Isi langkah memasak |
 | Favorite | recipeId | Kunci sekaligus rujukan resep |
@@ -34,7 +35,7 @@ Model ini adalah rancangan kontrak data. Dataset belum dipetakan ke skema ini. T
 
 ## Bentuk ekspor
 
-Rencana file publik: `recipes.json`, `ingredients.json`, dan `recommendation-index.json`. Baris bahan dan langkah dapat ditanam sebagai array dalam setiap resep; ERD menunjukkan hubungan logisnya.
+Manifest menunjuk ke katalog berversi. Bahan dan langkah ditanam sebagai array pada tiap resep. Indeks menyimpan IDF dan norma, sedangkan bahan resep menyediakan representasi jarang.
 
 Indeks rekomendasi memuat `schemaVersion`, versi dataset, kosakata, IDF, dan vektor jarang yang merujuk ID resep. Tokenisasi serta normalisasi harus sama antara proses Python dan perhitungan di browser.
 
@@ -42,8 +43,6 @@ Indeks rekomendasi memuat `schemaVersion`, versi dataset, kosakata, IDF, dan vek
 
 | Kunci | Isi |
 | --- | --- |
-| `temulauk:favorites:v1` | Daftar Favorite |
-| `temulauk:pantry:v1` | Daftar PantryItem |
-| `temulauk:shopping:v1` | Daftar ShoppingItem |
+| `temulauk:notes:v1` | Envelope versi 1 dengan favorites, pantry, dan shoppingList |
 
 Tidak ada tabel akun. Data pengguna berada di perangkatnya. Jika resep atau bahan dihapus pada pembaruan dataset, referensi lokal yang tidak ditemukan harus ditangani tanpa membuat halaman gagal.

@@ -1,6 +1,6 @@
 # Struktur folder
 
-Folder disiapkan untuk implementasi bertahap. Folder kosong memakai `.gitkeep` agar tercatat di Git.
+Folder kosong memakai `.gitkeep` agar tercatat di Git.
 
 | Lokasi | Kegunaan |
 | --- | --- |
@@ -26,4 +26,4 @@ Folder disiapkan untuk implementasi bertahap. Folder kosong memakai `.gitkeep` a
 
 Dataset mentah dan hasil pengolahan diabaikan oleh Git. Hanya hasil ekspor yang sudah diperiksa sumber dan izin penggunaannya yang ditempatkan di `public/data/`.
 
-Belum ada `package.json` karena kode aplikasi belum dibuat. Perintah instalasi dan menjalankan web ditambahkan saat implementasi dimulai.
+Perintah instalasi dan menjalankan web tersedia di [README](../README.md).

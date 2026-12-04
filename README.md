@@ -1,24 +1,25 @@
 # Temu Lauk
 
-Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Pilih bahan, lihat resep yang cocok, lalu ikuti langkah memasaknya.
+Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Pilih bahan, saring yang ingin dihindari, lalu buka resep dan ikuti langkah memasaknya.
 
-Proyek ini masih dalam tahap perancangan. Repo berisi struktur folder, aset logo, dan rancangan aplikasi. Dataset dan aplikasi web belum ditambahkan.
+Simpan resep favorit, catat isi dapur, dan susun daftar belanja dari resep atau bahan pilihanmu. Catatan tersimpan di browser ini dan bisa dicadangkan sebagai file JSON.
 
-## Isi repo
+## Jalankan di komputer
 
-| Folder | Isi |
-| --- | --- |
-| `src/` | Tempat kode aplikasi web |
-| `public/` | Logo, ikon, dan data yang akan dibaca aplikasi |
-| `data/` | Dataset asli dan hasil pengolahan |
-| `notebooks/` | Eksperimen rekomendasi dan evaluasi |
-| `scripts/` | Pengolahan dan ekspor data |
-| `docs/` | Rancangan fitur, ERD, alur, dan catatan desain |
+Gunakan Node.js 22.12+ atau 24. Python diperlukan untuk ekspor dataset dan uji kesetaraan model.
 
-## Rancangan
+```sh
+npm ci
+npm run dev
+```
 
-[Struktur folder](docs/struktur-folder.md) · [Fitur aplikasi](docs/rancangan-aplikasi.md) · [ERD](docs/diagrams/ERD.md) · [Kamus data](docs/kamus-data.md) · [Alur penggunaan](docs/diagrams/alur-aplikasi.md)
+Jalankan `npm run build` untuk menghasilkan `dist/`. Periksa hasilnya dengan `npm run preview`. Di Windows PowerShell yang membatasi skrip, gunakan `npm.cmd`.
 
-Web direncanakan memakai React, TypeScript, dan Vite. Resep disiapkan sebagai data statis. Favorit, isi dapur, dan daftar belanja disimpan di browser pengguna.
+## Data dan dokumentasi
 
-Rekomendasi akan membandingkan bahan pengguna dengan bahan resep. Kecocokan bahan menjadi baseline, kemudian dibandingkan dengan TF-IDF dan cosine similarity. Hasilnya belum diuji.
+Resep bersumber dari dataset Resep Masakan Indonesia oleh LorthGyu, dengan lisensi MIT yang dinyatakan penerbit. [Dataset sumber](https://huggingface.co/datasets/LorthGyu/indonesian-recipes) · [Atribusi](public/data/NOTICE.txt)
+
+- [Sumber data dan cara ekspor](docs/sumber-data.md)
+- [Hasil pengujian](docs/hasil-pengujian.md)
+- [Progres implementasi](docs/progres-implementasi.md)
+- [Struktur folder](docs/struktur-folder.md) · [Kamus data](docs/kamus-data.md) · [ERD](docs/diagrams/ERD.md)

@@ -24,7 +24,7 @@ Jika tidak ada kecocokan yang memadai, tampilkan pemberitahuan dan minta penggun
 
 Resep dan indeks rekomendasi berupa file statis. Perhitungan berjalan di browser. Web Worker disiapkan jika diperlukan setelah kecepatan di ponsel diukur.
 
-Favorit, isi dapur, dan daftar belanja disimpan secara lokal. Data tidak otomatis berpindah antarperangkat. Ekspor dan impor JSON direncanakan untuk cadangan. Saat impor, struktur dan versi data harus divalidasi.
+Favorit, isi dapur, dan daftar belanja disimpan secara lokal. Data tidak otomatis berpindah antarperangkat. Ekspor dan impor JSON tersedia untuk cadangan. Saat impor, struktur dan versi data harus divalidasi.
 
 ## Urutan pengerjaan
 
@@ -35,4 +35,4 @@ Favorit, isi dapur, dan daftar belanja disimpan secara lokal. Data tidak otomati
 5. Tambahkan favorit, isi dapur, dan daftar belanja.
 6. Uji tampilan serta kecepatan di ponsel, kemudian siapkan deployment.
 
-Seluruh fitur pada dokumen ini masih berupa rancangan.
+Status implementasi dan verifikasi tersedia di [catatan progres](progres-implementasi.md).

@@ -1,5 +1,7 @@
-# Pengolahan data
+# Skrip
 
-Skrip ditambahkan setelah struktur dataset dipastikan. Urutan pekerjaan: membaca data asli, memeriksa baris kosong dan duplikat, menormalisasi bahan, memvalidasi ID serta hubungan data, lalu mengekspor resep dan indeks untuk web.
+- `prepare_dataset.py` menyiapkan katalog, manifest, dan laporan audit dari berkas JSONL sumber.
+- `npm test` memeriksa kontrak data, rekomendasi, dan cadangan, termasuk perbandingan dengan `reference_rank.py`.
+- `node scripts/browser-check.mjs` menguji aplikasi yang sedang berjalan di `http://127.0.0.1:4173`. Gunakan `TEMULAUK_URL` untuk mengganti URL dan `TEMULAUK_BROWSER` untuk menunjuk ke instalasi Chrome lokal. Jika belum tersedia, instal Chromium milik Playwright dengan `npx playwright install chromium`.
 
-Ekspor harus dapat diulang dari sumber yang sama. Simpan versi dataset dan konfigurasi normalisasi bersama hasil ekspor. Kode Python digunakan saat persiapan data, bukan sebagai layanan yang harus aktif ketika web dibuka.
+[Sumber data](../docs/sumber-data.md) · [Hasil pengujian](../docs/hasil-pengujian.md)

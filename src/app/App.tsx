@@ -1,0 +1,155 @@
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import { Heart, PackageOpen, Search, ShoppingBasket } from 'lucide-react';
+import { BackupPanel } from '../components/BackupPanel';
+import { FavoritesPage } from '../features/favorites/FavoritesPage';
+import { PantryPage } from '../features/pantry/PantryPage';
+import { RecipePage } from '../features/recipes/RecipePage';
+import { SearchPage } from '../features/recipes/SearchPage';
+import { ShoppingPage } from '../features/shopping-list/ShoppingPage';
+import { loadDataset } from '../lib/dataset';
+import { useNotes } from '../lib/storage';
+import type { Dataset, Recipe, ShoppingItem } from '../types/data';
+
+const navigation = [
+  { to: '/', label: 'Cari Resep', mobile: 'Cari', icon: Search },
+  { to: '/isi-dapur', label: 'Isi Dapur', mobile: 'Isi Dapur', icon: PackageOpen },
+  { to: '/favorit', label: 'Favorit', mobile: 'Favorit', icon: Heart },
+  { to: '/belanja', label: 'Belanja', mobile: 'Belanja', icon: ShoppingBasket },
+];
+
+function NotFound({ recipe = false }: { recipe?: boolean }) {
+  return <section className="wrap interior"><h1>{recipe ? 'Resep tidak ditemukan' : 'Halaman tidak ditemukan'}</h1>
+    <Link className="button primary" to="/">Cari resep</Link></section>;
+}
+
+export function App() {
+  const [catalog, setCatalog] = useState<Dataset>();
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [notice, setNotice] = useState({ text: '', revision: 0 });
+  const [pending, setPending] = useState<ShoppingItem[]>([]);
+  const { notes, change, warning } = useNotes();
+  const location = useLocation();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    loadDataset(controller.signal).then(setCatalog).catch(() => {
+      if (!controller.signal.aborted) setError(true);
+    });
+    return () => controller.abort();
+  }, [attempt]);
+
+  useLayoutEffect(() => {
+    if (location.pathname !== '/') window.scrollTo(0, 0);
+  }, [location.pathname]);
+  useEffect(() => {
+    const page = navigation.find(item => item.to === location.pathname);
+    const recipe = catalog?.recipes.find(item => '/resep/' + item.id === location.pathname);
+    const title = recipe?.title ?? page?.label;
+    document.title = title && location.pathname !== '/' ? title + ' · Temu Lauk' : 'Temu Lauk';
+  }, [location.pathname, catalog]);
+  useEffect(() => {
+    if (!notice.text) return;
+    const timer = setTimeout(() => setNotice(current => ({ ...current, text: '' })), 2800);
+    return () => clearTimeout(timer);
+  }, [notice]);
+
+  function announce(text: string) {
+    setNotice(current => ({ text, revision: current.revision + 1 }));
+  }
+  function toggle(id: string) {
+    const saved = notes.favorites.some(item => item.recipeId === id);
+    change(current => ({ ...current, favorites: current.favorites.some(item => item.recipeId === id)
+      ? current.favorites.filter(item => item.recipeId !== id)
+      : [...current.favorites, { recipeId: id, savedAt: new Date().toISOString() }] }));
+    announce(saved ? 'Dihapus dari favorit.' : 'Disimpan ke favorit.');
+  }
+  function addShopping(rows: Recipe['ingredients']) {
+    const names = new Map(catalog?.ingredients.map(item => [item.id, item.name]));
+    const added = rows.map(row => ({
+      id: crypto.randomUUID(), ingredientId: row.ingredientId, label: names.get(row.ingredientId) ?? row.originalText,
+      quantityText: row.quantityText || undefined, checked: false, createdAt: new Date().toISOString(),
+    }));
+    if (added.some(item => notes.shoppingList.some(old => !old.checked && old.ingredientId === item.ingredientId))) {
+      setPending(added);
+      return;
+    }
+    saveShopping(added, true);
+  }
+  function saveShopping(items: ShoppingItem[], merge: boolean) {
+    change(current => {
+      const shoppingList = [...current.shoppingList];
+      for (const item of items) {
+        const index = merge ? shoppingList.findIndex(row => !row.checked && row.ingredientId === item.ingredientId) : -1;
+        if (index === -1) shoppingList.push(item);
+        else {
+          const existing = shoppingList[index];
+          const quantityText = [...new Set([existing.quantityText, item.quantityText].filter(Boolean))].join(' · ');
+          if (quantityText.length > 180) shoppingList.push(item);
+          else shoppingList[index] = { ...existing, quantityText: quantityText || undefined };
+        }
+      }
+      return { ...current, shoppingList };
+    });
+    setPending([]);
+    announce('Bahan ditambahkan ke belanja.');
+  }
+
+  const fallback = <section className="wrap interior">
+    {error ? <div className="empty" role="alert"><p>Resep belum bisa dimuat. Coba lagi.</p>
+      <button className="button primary" onClick={() => { setError(false); setAttempt(attempt + 1); }}>Coba lagi</button></div>
+      : <div role="status"><p>Memuat resep…</p><div className="skeleton" aria-hidden="true" /></div>}
+  </section>;
+  function links(mobile: boolean) {
+    return navigation.map(({ to, label, mobile: short, icon: Icon }) => <NavLink key={to} to={to} end
+      className={({ isActive }) => isActive || (to === '/' && location.pathname.startsWith('/resep/')) ? 'active' : ''}>
+      {(mobile || to === '/belanja') && <Icon size={20} aria-hidden="true" />}{mobile ? short : label}
+    </NavLink>);
+  }
+
+  return <>
+    <a href="#konten" className="skip">Lewati ke konten</a>
+    <header className="header"><div className="wrap header-inner">
+      <Link to="/" className="logo"><img src="/brand/logo-navbar.png" alt="Temu Lauk" /></Link>
+      <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
+    </div></header>
+    <main id="konten" tabIndex={-1}>
+      {warning && <div className="wrap notice" role="alert">{warning}</div>}
+      {!!pending.length && <div className="wrap notice" role="region" aria-label="Bahan belanja yang sama">
+        <p>Beberapa bahan sudah ada di daftar. Gabungkan catatan jumlah atau simpan sebagai baris terpisah.</p>
+        <div className="actions">
+          <button className="button primary" onClick={() => saveShopping(pending, true)}>Gabungkan</button>
+          <button className="button secondary" onClick={() => saveShopping(pending, false)}>Simpan terpisah</button>
+          <button className="text-button" onClick={() => setPending([])}>Batal</button>
+        </div>
+      </div>}
+      <Routes>
+        <Route path="/" element={catalog ? <SearchPage data={catalog} favorites={notes.favorites} pantry={notes.pantry} toggle={toggle} /> : fallback} />
+        <Route path="/resep/:id" element={catalog ? <RecipeRoute catalog={catalog} notes={notes} toggle={toggle} addShopping={addShopping} /> : fallback} />
+        <Route path="/favorit" element={catalog ? <FavoritesPage recipes={catalog.recipes} favorites={notes.favorites} toggle={toggle} /> : fallback} />
+        <Route path="/isi-dapur" element={catalog ? <PantryPage ingredients={catalog.ingredients} items={notes.pantry}
+          change={update => change(current => ({ ...current, pantry: update(current.pantry) }))} /> : fallback} />
+        <Route path="/belanja" element={<ShoppingPage items={notes.shoppingList}
+          change={update => change(current => ({ ...current, shoppingList: update(current.shoppingList) }))} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </main>
+    <footer className="footer"><div className="wrap footer-inner">
+      <span>Temu Lauk</span><a href="/data/NOTICE.txt">Atribusi resep</a>
+      <BackupPanel notes={notes} replace={value => change(() => value, true)} />
+    </div></footer>
+    <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>
+    <div className="toast" role="status" aria-live="polite">{notice.text && <span key={notice.revision}>{notice.text}</span>}</div>
+  </>;
+}
+
+function RecipeRoute({ catalog, notes, toggle, addShopping }: {
+  catalog: Dataset; notes: ReturnType<typeof useNotes>['notes']; toggle: (id: string) => void;
+  addShopping: (items: Recipe['ingredients']) => void;
+}) {
+  const { id } = useParams();
+  const recipe = catalog.recipes.find(item => item.id === id);
+  return recipe ? <RecipePage key={recipe.id} recipe={recipe} pantry={notes.pantry}
+    saved={notes.favorites.some(item => item.recipeId === recipe.id)} toggle={toggle} addShopping={addShopping} /> : <NotFound recipe />;
+}
