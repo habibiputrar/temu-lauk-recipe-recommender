@@ -35,6 +35,7 @@ export function App() {
   const [pending, setPending] = useState<ShoppingItem[]>([]);
   const { notes, change, warning } = useNotes();
   const location = useLocation();
+  const logo = theme === 'dark' ? '/brand/logo-horizontal-dark.png' : '/brand/logo-horizontal.png';
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -120,9 +121,8 @@ export function App() {
 
   return <>
     <a href="#konten" className="skip">Lewati ke konten</a>
-    <header className="header"><div className="wrap header-inner">
-      <Link to="/" className="logo"><img src={theme === 'dark' ? '/brand/logo-horizontal-dark.png' : '/brand/logo-horizontal.png'}
-        width="518" height="153" alt="Temu Lauk" /></Link>
+    <header id="atas" className="header" tabIndex={-1}><div className="wrap header-inner">
+      <Link to="/" className="logo"><img src={logo} width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
       <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
         onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
@@ -150,10 +150,16 @@ export function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
-    <footer className="footer"><div className="wrap footer-inner">
-      <span>Temu Lauk</span><a href="/data/NOTICE.txt">Atribusi resep</a>
-      <BackupPanel notes={notes} replace={value => change(() => value, true)} />
-    </div></footer>
+    <footer className="footer">
+      <div className="wrap footer-inner">
+        <img className="footer-logo" src={logo} width="518" height="153" alt="Temu Lauk" />
+        <div className="footer-links">
+          <a href="/data/NOTICE.txt">Atribusi resep</a>
+          <a href="#atas">Kembali ke atas</a>
+        </div>
+        <BackupPanel notes={notes} replace={value => change(() => value, true)} />
+      </div>
+    </footer>
     <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>
     <div className="toast" role="status" aria-live="polite">{notice.text && <span key={notice.revision}>{notice.text}</span>}</div>
   </>;
