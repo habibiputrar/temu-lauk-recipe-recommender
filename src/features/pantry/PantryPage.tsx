@@ -1,13 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PackageOpen } from 'lucide-react';
+import { BackupPanel } from '../../components/BackupPanel';
 import { IngredientPicker } from '../../components/IngredientPicker';
 import { NoteEditor } from '../../components/NoteEditor';
+import type { Notes } from '../../lib/storage';
 import type { Ingredient, PantryItem } from '../../types/data';
 
-export function PantryPage({ ingredients, items, change }: {
-  ingredients: Ingredient[]; items: PantryItem[]; change: (update: (items: PantryItem[]) => PantryItem[]) => void;
+export function PantryPage({ ingredients, notes, replaceNotes, change }: {
+  ingredients: Ingredient[];
+  notes: Notes;
+  replaceNotes: (notes: Notes) => void;
+  change: (update: (items: PantryItem[]) => PantryItem[]) => void;
 }) {
+  const items = notes.pantry;
   const [draft, setDraft] = useState('');
   const names = new Map(ingredients.map(item => [item.id, item.name]));
   const params = new URLSearchParams();
@@ -36,6 +42,7 @@ export function PantryPage({ ingredients, items, change }: {
             ? { ...row, quantityText: quantity || undefined, updatedAt: new Date().toISOString() } : row))}
           remove={() => change(rows => rows.filter(row => row.ingredientId !== item.ingredientId))} />
       </li>)}</ul> : <div className="empty"><PackageOpen size={32} /><p>Belum ada bahan yang dicatat.</p></div>}
+      <BackupPanel notes={notes} replace={replaceNotes} />
     </div>
   </section>;
 }

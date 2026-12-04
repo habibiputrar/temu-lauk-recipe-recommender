@@ -172,7 +172,7 @@ dialog p{margin:1rem 0 1.4rem}
 .footer-logo{width:148px;height:auto;object-fit:contain;margin-right:auto}
 .footer-links{display:flex;align-items:center;gap:.2rem 1.15rem;flex-wrap:wrap}
 .footer-links a{display:inline-flex;align-items:center;min-height:44px}
-.backup[open]{flex-basis:100%;border-top:1px solid var(--line);padding-top:.35rem}
+.backup{margin-top:1rem;border-top:1px solid var(--line);padding-top:.35rem}
 .backup .actions{margin-top:.75rem}
 .file-picker{display:grid;font-weight:700}
 .file-picker input{max-width:100%;padding:.4rem 0}

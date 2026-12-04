@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { Heart, Moon, PackageOpen, Search, ShoppingBasket, Sun } from 'lucide-react';
-import { BackupPanel } from '../components/BackupPanel';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { PantryPage } from '../features/pantry/PantryPage';
 import { RecipePage } from '../features/recipes/RecipePage';
@@ -143,7 +142,8 @@ export function App() {
         <Route path="/" element={catalog ? <SearchPage data={catalog} favorites={notes.favorites} pantry={notes.pantry} toggle={toggle} /> : fallback} />
         <Route path="/resep/:id" element={catalog ? <RecipeRoute catalog={catalog} notes={notes} toggle={toggle} addShopping={addShopping} /> : fallback} />
         <Route path="/favorit" element={catalog ? <FavoritesPage recipes={catalog.recipes} favorites={notes.favorites} toggle={toggle} /> : fallback} />
-        <Route path="/isi-dapur" element={catalog ? <PantryPage ingredients={catalog.ingredients} items={notes.pantry}
+        <Route path="/isi-dapur" element={catalog ? <PantryPage ingredients={catalog.ingredients} notes={notes}
+          replaceNotes={value => change(() => value, true)}
           change={update => change(current => ({ ...current, pantry: update(current.pantry) }))} /> : fallback} />
         <Route path="/belanja" element={<ShoppingPage items={notes.shoppingList}
           change={update => change(current => ({ ...current, shoppingList: update(current.shoppingList) }))} />} />
@@ -157,7 +157,6 @@ export function App() {
           <a href="/data/NOTICE.txt">Atribusi resep</a>
           <a href="#atas">Kembali ke atas</a>
         </div>
-        <BackupPanel notes={notes} replace={value => change(() => value, true)} />
       </div>
     </footer>
     <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>

@@ -187,17 +187,23 @@ try {
   await page.getByRole('button', { name: 'Urungkan' }).click();
   await page.getByRole('heading', { name: 'Sudah dibeli' }).waitFor();
 
+  assert.equal(await page.getByRole('contentinfo').getByText('Cadangan data', { exact: true }).count(), 0);
+  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
   await page.getByText('Cadangan data', { exact: true }).click();
   const exported = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Ekspor JSON' }).click();
   const download = await exported;
   const buffer = await readFile(await download.path());
   assert.equal(JSON.parse(buffer).shoppingList.length, 2);
+  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
   await page.getByRole('button', { name: 'Hapus Jeruk untuk sarapan' }).click();
+  await page.getByRole('link', { name: 'Isi Dapur', exact: true }).click();
+  await page.getByText('Cadangan data', { exact: true }).click();
   await page.getByLabel('Impor cadangan').setInputFiles({ name: 'rusak.json', mimeType: 'application/json', buffer: Buffer.from('{') });
   await page.getByText('Cadangan tidak valid atau versinya tidak didukung.').waitFor();
   await page.getByLabel('Impor cadangan').setInputFiles({ name: 'data.json', mimeType: 'application/json', buffer });
   await page.getByRole('button', { name: 'Ganti catatan' }).click();
+  await page.getByRole('link', { name: 'Belanja', exact: true }).click();
   await page.getByRole('checkbox', { name: 'Jeruk untuk sarapan sudah dibeli' }).waitFor();
 
   const storagePage = await context.newPage();

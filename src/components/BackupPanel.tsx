@@ -14,7 +14,7 @@ export function BackupPanel({ notes, replace }: { notes: Notes; replace: (notes:
   }
   return <details className="backup">
     <summary>Cadangan data</summary>
-    <p>Catatan tersimpan di browser ini. Ekspor JSON untuk membuat salinan atau pilih file JSON hingga 1 MiB untuk mengganti catatan.</p>
+    <p>Pindahkan catatan ke browser lain lewat file JSON. File impor maksimal 1 MiB.</p>
     <div className="actions">
       <button className="button secondary" onClick={download}>Ekspor JSON</button>
       <label className="file-picker">Impor cadangan<input type="file" accept=".json,application/json"
