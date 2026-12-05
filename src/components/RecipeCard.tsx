@@ -8,7 +8,8 @@ import { recipePhotos } from '../features/recipes/photos';
 
 export function RecipeImage({ recipe }: { recipe: Recipe }) {
   const [failed, setFailed] = useState<string>();
-  const url = recipePhotos[recipe.id]?.file ?? webUrl(recipe.imageUrl);
+  const photo = recipePhotos[recipe.id];
+  const url = photo?.file ?? webUrl(recipe.imageUrl);
   if (!url || failed === url) {
     return <div className="recipe-placeholder">
       <Utensils size={26} strokeWidth={1.4} aria-hidden="true" />
@@ -17,6 +18,7 @@ export function RecipeImage({ recipe }: { recipe: Recipe }) {
   }
   return <figure className="recipe-media">
     <img className="recipe-image" src={url} loading="lazy" alt={recipe.title} onError={() => setFailed(url)} />
+    {photo?.illustration && <figcaption className="recipe-image-caption">Ilustrasi</figcaption>}
   </figure>;
 }
 

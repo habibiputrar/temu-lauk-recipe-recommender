@@ -1,7 +1,11 @@
-type RecipePhoto = { file: string } & (
-  | { source: string; author: string; license: string; licenseUrl: string }
-  | { source?: never }
-);
+type RecipePhoto = {
+  file: string;
+  source?: string;
+  author?: string;
+  license?: string;
+  licenseUrl?: string;
+  illustration?: boolean;
+};
 
 export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
   "idr-105": { file: "/food/hidangan/idr-105.jpg" },
@@ -585,5 +589,315 @@ export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
     "author": "remas.nu",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-59": {
+    "file": "/food/hidangan/idr-59.jpg",
+    "source": "https://www.kompasiana.com/krismas24570/67ee1d1234777c7fd3757bc2/mengenal-ikan-mas-dalam-mitos-simbolisme-hidangan-dan-ritual-adat-tapanuli?page=2"
+  },
+  "idr-130": {
+    "file": "/food/hidangan/idr-130.jpg",
+    "source": "https://www.kompas.com/food/read/2025/03/23/171700875/resep-ayam-cincane-khas-samarinda-yang-disajikan-pada-masterchef-indonesia"
+  },
+  "idr-128": {
+    "file": "/food/hidangan/idr-128.jpg",
+    "source": "https://food.detik.com/pengalaman-bersantap/d-6224067/keistimewaan-ayam-goreng-sulawesi-sejak-1969-pakai-ayam-kampung/amp",
+    "illustration": true
+  },
+  "idr-21": {
+    "file": "/food/hidangan/idr-21.jpg",
+    "source": "https://www.yummy.co.id/resep/ayam-rica-rica-papua"
+  },
+  "idr-76": {
+    "file": "/food/hidangan/idr-76.jpg",
+    "source": "https://www.pinterest.com/pin/indonesian-braised-pork-babi-kecap--989454980628974941/",
+    "illustration": true
+  },
+  "idr-157": {
+    "file": "/food/hidangan/idr-157.jpg",
+    "source": "https://food.detik.com/info-kuliner/d-2947918/di-bejana-bisa-menikmati-bebek-betutu-dan-soto-dengan-pemandangan-laut-india"
+  },
+  "idr-120": {
+    "file": "/food/hidangan/idr-120.jpg",
+    "source": "https://www.idntimes.com/food/dining-guide/tempat-makan-bebek-di-surabaya-ala-yura-yunita-00-mk1yf-pxgkq8"
+  },
+  "idr-158": {
+    "file": "/food/hidangan/idr-158.jpg",
+    "source": "https://karasantan.id/foods/gulai-cumi-isi-tahu-1306?page=108"
+  },
+  "idr-104": {
+    "file": "/food/hidangan/idr-104.jpg",
+    "source": "https://www.frisianflag.com/aktivitas-kami/resep-dengan-susu-cair/gulai-ikan-patin"
+  },
+  "idr-142": {
+    "file": "/food/hidangan/idr-142.jpg",
+    "source": "https://www.popmama.com/life/health/makanan-khas-padang-yang-menggugah-selera-00-wxc6h-68z5wh"
+  },
+  "idr-80": {
+    "file": "/food/hidangan/idr-80.jpg",
+    "source": "https://karasantan.id/foods/gulai-nangka-padang-902"
+  },
+  "idr-99": {
+    "file": "/food/hidangan/idr-99.jpg",
+    "source": "https://bandaacehtourism.id/id/a/tradisional/kuah-pliek-u-gulai-kaya-sayur-dan-rempah"
+  },
+  "idr-34": {
+    "file": "/food/hidangan/idr-34.jpg",
+    "source": "https://food.detik.com/daging/d-6159751/resep-gulai-tunjang-rumah-makan-padang-yang-pedas-gurihnya-mantap"
+  },
+  "idr-134": {
+    "file": "/food/hidangan/idr-134.jpg",
+    "source": "https://bangka.sonora.id/read/503637084/bumbunya-meresap-berikut-cara-membuat-ikan-bakar-bumbu-kuning"
+  },
+  "idr-123": {
+    "file": "/food/hidangan/idr-123.jpg",
+    "source": "https://cookpad.com/id/resep/15225015-ikan-bakar-rica-manado"
+  },
+  "idr-117": {
+    "file": "/food/hidangan/idr-117.jpg",
+    "source": "https://ttibratanewsntt.com/rekomendasi-kuliner-khas-kota-kupang-yang-memanjakan-lidah/",
+    "illustration": true
+  },
+  "idr-112": {
+    "file": "/food/hidangan/idr-112.jpg",
+    "source": "https://hiling.indozone.id/food/945057320/resep-ikan-kuah-pala-banda-khas-maluku-cocok-untuk-hidangan-keluarga"
+  },
+  "idr-154": {
+    "file": "/food/hidangan/idr-154.jpg",
+    "source": "https://www.yummy.co.id/resep/ikan-patin-bakar-khas-banjar"
+  },
+  "idr-11": {
+    "file": "/food/hidangan/idr-11.jpg",
+    "source": "https://katadata.co.id/lifestyle/wisata-dan-kuliner/658cc07c6a361/9-makanan-khas-kalimantan-selatan-menggugah-selera-dan-layak-dicoba"
+  },
+  "idr-140": {
+    "file": "/food/hidangan/idr-140.jpg",
+    "source": "https://gofood.co.id/en/medan/restaurant/rumah-makan-tabona-mangkubumi-7b702de8-9e2e-41a1-91e8-9a53245ca162"
+  },
+  "idr-69": {
+    "file": "/food/hidangan/idr-69.jpg",
+    "source": "https://hiling.indozone.id/food/945989993/kohu-kohu-makanan-sejenis-urap-dari-pulau-maluku-yang-sangat-menggoda"
+  },
+  "idr-107": {
+    "file": "/food/hidangan/idr-107.jpg",
+    "source": "https://www.kompas.com/food/read/2021/04/09/182900175/resep-ikan-nila-asam-manis-ala-restoran-chinese-food",
+    "illustration": true
+  },
+  "idr-121": {
+    "file": "/food/hidangan/idr-121.jpg",
+    "source": "https://www.kompas.com/food/read/2022/06/09/150300775/resep-lawar-ayam-makanan-khas-bali-yang-mudah-bikinnya"
+  },
+  "idr-103": {
+    "file": "/food/hidangan/idr-103.jpg",
+    "source": "https://dietpartner.id/ini-dia-mandai-probiotik-fermentasi-khas-kalimantan/"
+  },
+  "idr-68": {
+    "file": "/food/hidangan/idr-68.jpg",
+    "source": "https://www.sunwayhotels.com/sunway-bigbox/dining/dining-reservations"
+  },
+  "idr-15": {
+    "file": "/food/hidangan/idr-15.jpg",
+    "source": "https://rajominang.id/blog/keunikan-makanan-khas-banjar-nasi-kuning-dengan-bumbu-khas"
+  },
+  "idr-36": {
+    "file": "/food/hidangan/idr-36.jpg",
+    "source": "https://inibaru.id/tradisinesia/bukan-dipenggal-pucuknya-tradisi-potong-tumpeng-sebaiknya-dilakukan-dengan-cara-ini"
+  },
+  "idr-115": {
+    "file": "/food/hidangan/idr-115.jpg",
+    "source": "https://sajiansedap.grid.id/read/103330256/resep-nasi-liwet-solo-menu-tradisional-enak-untuk-makan-siang-bersama-keluarga"
+  },
+  "idr-33": {
+    "file": "/food/hidangan/idr-33.jpg",
+    "source": "https://www.kompas.com/food/read/2023/01/20/111300675/resep-pecel-madiun-hidangkan-dengan-pincuk-daun-pisang"
+  },
+  "idr-72": {
+    "file": "/food/hidangan/idr-72.jpg",
+    "source": "https://www.idntimes.com/food/recipe/resep-rendang-jengkol-00-yzp2d-52vmyh"
+  },
+  "idr-87": {
+    "file": "/food/hidangan/idr-87.jpg",
+    "source": "https://jp.pinterest.com/pin/resep-ricarica-ikan-tuna-lezat-dan-bisa-dibuat-dengan-mudah--310748443054302600/"
+  },
+  "idr-94": {
+    "file": "/food/hidangan/idr-94.jpg",
+    "source": "https://indonesiajuara.asia/en/blog/makanan-khas-manggarai/"
+  },
+  "idr-30": {
+    "file": "/food/hidangan/idr-30.jpg",
+    "source": "https://www.kompas.com/food/read/2022/04/23/140400375/resep-sambal-goreng-kentang-hati-untuk-sajian-lebaran-bumbunya-medok-"
+  },
+  "idr-126": {
+    "file": "/food/hidangan/idr-126.jpg",
+    "source": "https://cookpad.com/id/resep/7716063"
+  },
+  "idr-44": {
+    "file": "/food/hidangan/idr-44.jpg",
+    "source": "https://berita.japrime.id/sambal-roa"
+  },
+  "idr-45": {
+    "file": "/food/hidangan/idr-45.jpg",
+    "source": "https://cookpad.com/id/resep/17161692",
+    "illustration": true
+  },
+  "idr-109": {
+    "file": "/food/hidangan/idr-109.jpg",
+    "source": "https://cookpad.com/id/resep/16369360"
+  },
+  "idr-67": {
+    "file": "/food/hidangan/idr-67.jpg",
+    "source": "https://www.idntimes.com/food/recipe/moh-solihul-ansori/resep-sate-rembiga-c1c2"
+  },
+  "idr-51": {
+    "file": "/food/hidangan/idr-51.jpg",
+    "source": "https://parboaboa.com/resep-sei-sapi-makanan-khas-nusa-tenggara-timur"
+  },
+  "idr-70": {
+    "file": "/food/hidangan/idr-70.jpg",
+    "source": "https://www.idntimes.com/food/recipe/resep-serombotan-khas-bali-makanan-murah-meriah-dan-menyehatkan-01-kq38q-846lfx"
+  },
+  "idr-149": {
+    "file": "/food/hidangan/idr-149.jpg",
+    "source": "https://food.detik.com/makanan-laut/d-7809182/resep-ikan-kuah-kuning-yang-berempah-gurih-menyegarkan"
+  },
+  "idr-49": {
+    "file": "/food/hidangan/idr-49.jpg",
+    "source": "https://www.orami.co.id/tools/resep/resep-sop-saudara-khas-makassar"
+  },
+  "idr-63": {
+    "file": "/food/hidangan/idr-63.jpg",
+    "source": "https://www.kompas.com/sulawesi-selatan/read/2025/05/23/164240988/mengenal-tinutuan-bubur-khas-manado-yang-populer-jadi-menu"
+  },
+  "idr-116": {
+    "file": "/food/hidangan/idr-116.jpg",
+    "source": "https://www.dapurumami.com/resep/tongseng-ayam-ala-sajiku-59nio"
+  },
+  "idr-50": {
+    "file": "/food/hidangan/idr-50.jpg",
+    "source": "https://www.tasteatlas.com/best-rated-chicken-dishes-in-bali"
+  },
+  "idr-160": {
+    "file": "/food/hidangan/idr-160.jpg",
+    "source": "https://baliinajar.com/urutan-balinese-pork-sausage/"
+  },
+  "idr-110": {
+    "file": "/food/hidangan/idr-110.jpg",
+    "source": "https://www.idntimes.com/food/diet/keripik-dengan-bahan-baku-paling-unik-c1c2-01-r4p71-d2v6sc/amp"
+  },
+  "idr-35": {
+    "file": "/food/hidangan/idr-35.jpg",
+    "source": "https://radarmukomuko.disway.id/news/read/696437/resep-keripik-singkong-balado-renyah-dengan-rasa-pedas-gurih-yang-menggugah-selera/75"
+  },
+  "idr-88": {
+    "file": "/food/hidangan/idr-88.jpg",
+    "source": "https://www.merdeka.com/trending/10-resep-perkedel-kentang-lezat-ala-rumahan-bisa-jadi-lauk-favorit-keluarga-tercinta-kln.html"
+  },
+  "idr-79": {
+    "file": "/food/hidangan/idr-79.jpg",
+    "source": "https://www.klikdokter.com/ibu-anak/kehamilan/khasiat-rujak-untuk-ibu-hamil-yang-sayang-jika-dilewatkan"
+  },
+  "idr-95": {
+    "file": "/food/hidangan/idr-95.jpg",
+    "source": "https://www.kompas.com/food/read/2022/10/14/161200675/resep-sambal-andaliman-khas-batak-untuk-cocolan-ikan-bakar"
+  },
+  "idr-31": {
+    "file": "/food/hidangan/idr-31.jpg",
+    "source": "https://www.agoraliarecipes.com/authentic-recipe-sambal-bajak-indonesian-traditional-bajak-chili-sauce-surabaya/"
+  },
+  "idr-92": {
+    "file": "/food/hidangan/idr-92.jpg",
+    "source": "https://cookpad.com/id/resep/15325322"
+  },
+  "idr-65": {
+    "file": "/food/hidangan/idr-65.jpg",
+    "source": "https://sajiansedap.grid.id/read/10740545/resep-jitu-sambal-dabu-dabu-pedas-dan-segarnya-selalu-ditunggu"
+  },
+  "idr-152": {
+    "file": "/food/hidangan/idr-152.jpg",
+    "source": "https://www.kompas.com/food/read/2025/05/15/100709575/resep-sambal-goreng-kentang-lauk-tumis-terenak-di-dunia-versi-tasteatlas"
+  },
+  "idr-125": {
+    "file": "/food/hidangan/idr-125.jpg",
+    "source": "https://www.popmama.com/life/health/kumpulan-resep-olahan-tempe-yang-sehat-dan-praktis-untuk-menu-harian-00-nzqrb-rhspkk"
+  },
+  "idr-22": {
+    "file": "/food/hidangan/idr-22.jpg",
+    "source": "https://www.idntimes.com/food/dining-guide/15-kue-tradisional-berwarna-hijau-yang-nikmat-mana-kesukaanmu-01-3kz8p-k81l5k"
+  },
+  "idr-66": {
+    "file": "/food/hidangan/idr-66.jpg",
+    "source": "https://sajiansedap.grid.id/read/10756179/resep-ketan-sarikaya-kue-tradisional-mudah-dibuat"
+  },
+  "idr-24": {
+    "file": "/food/hidangan/idr-24.jpg",
+    "source": "https://www.idntimes.com/food/recipe/resep-doko-doko-cangkuning-kue-khas-sulawesi-selatan-yang-legit-01-491ts-9mgk3h"
+  },
+  "idr-28": {
+    "file": "/food/hidangan/idr-28.jpg",
+    "source": "https://www.nibble.id/ultah-dki-jakarta-ke-497/"
+  },
+  "idr-60": {
+    "file": "/food/hidangan/idr-60.jpg",
+    "source": "https://www.soulofjakarta.id/lifestyle/sj-11812/resep-kue-pancong-gurih-sajian-unik-untuk-takjil"
+  },
+  "idr-4": {
+    "file": "/food/hidangan/idr-4.jpg",
+    "source": "https://budayabali.com/laklak-a-traditional-balinese-snack-reflecting-the-authentic-taste-of-indonesian-heritage"
+  },
+  "idr-77": {
+    "file": "/food/hidangan/idr-77.jpg",
+    "source": "https://m.dreamers.id/article/55376/bangga-lapis-legit-asal-indonesia-masuk-daftar-kue-terlezat-di-dunia"
+  },
+  "idr-14": {
+    "file": "/food/hidangan/idr-14.jpg",
+    "source": "https://rakyatbengkulu.disway.id/inspiring/read/713269/resep-risoles-mayo-lumer-dan-gurih-kulit-crispy-isi-melimpah-bikin-nagih"
+  },
+  "idr-135": {
+    "file": "/food/hidangan/idr-135.jpg",
+    "source": "https://www.alodokter.com/bajigur-minuman-tradisional-yang-punya-banyak-manfaat"
+  },
+  "idr-91": {
+    "file": "/food/hidangan/idr-91.jpg",
+    "source": "https://www.visitsingapore.com/things-to-do/dining/local-food-and-drinks/"
+  },
+  "idr-136": {
+    "file": "/food/hidangan/idr-136.jpg",
+    "source": "https://www.idntimes.com/food/diet/fakta-cincau-si-kenyal-dingin-kaya-antioksidan-c1c2-01-qj8yh-1tzbdy"
+  },
+  "idr-8": {
+    "file": "/food/hidangan/idr-8.jpg",
+    "source": "https://herstory.co.id/read97173/resep-es-kopyor-segar-manis-pakai-sirup-cocopandan"
+  },
+  "idr-83": {
+    "file": "/food/hidangan/idr-83.jpg",
+    "source": "https://www.yummy.co.id/resep/es-doger-simpel"
+  },
+  "idr-2": {
+    "file": "/food/hidangan/idr-2.jpg",
+    "source": "https://cookpad.com/id/resep/15879666",
+    "illustration": true
+  },
+  "idr-108": {
+    "file": "/food/hidangan/idr-108.jpg",
+    "source": "https://cookpad.com/id/resep/24087526"
+  },
+  "idr-159": {
+    "file": "/food/hidangan/idr-159.jpg",
+    "source": "https://www.tasteatlas.com/kopi-luwak"
+  },
+  "idr-29": {
+    "file": "/food/hidangan/idr-29.jpg",
+    "source": "https://v2.kartinimedia.id/food/minuman-unik-khas-sumatera-layak-dicoba-salah-satunya-es-laksmana-mengamuk"
+  },
+  "idr-46": {
+    "file": "/food/hidangan/idr-46.jpg",
+    "source": "https://www.kompas.com/food/read/2025/04/24/200137775/resep-stmj-susu-telur-madu-jahe-hangat-diminum-saat-flu"
+  },
+  "idr-38": {
+    "file": "/food/hidangan/idr-38.jpg",
+    "source": "https://cookpad.com/id/resep/16664287"
+  },
+  "idr-100": {
+    "file": "/food/hidangan/idr-100.jpg",
+    "source": "https://food.detik.com/info-sehat/d-5230163/3-racikan-wedang-jahe-untuk-imunitas-dan-penghangat-badan"
   },
 };

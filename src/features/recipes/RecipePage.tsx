@@ -62,8 +62,10 @@ export function RecipePage({ catalog, recipe, saved, pantry, toggle, addShopping
       <section className="panel">
         {(photo || webUrl(recipe.imageUrl)) && <div className="detail-media">
           <RecipeImage recipe={recipe} />
-          {photo?.source && <p className="photo-credit">Foto: <a href={photo.source} target="_blank" rel="noreferrer">{photo.author}</a>
-            {' ('}<a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>{')'}</p>}
+          {photo?.source && <p className="photo-credit">
+            {photo.author && 'Foto: '}<a href={photo.source} target="_blank" rel="noreferrer">{photo.author ?? 'Sumber gambar'}</a>
+            {photo.license && photo.licenseUrl && <> (<a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>)</>}
+          </p>}
         </div>}
         <div className="detail-panel-heading"><h2>Bahan</h2><span>{recipe.ingredients.length} item</span></div>
         <ul className="ingredient-lines">{recipe.ingredients.map(row => <li key={row.position}>{row.originalText}

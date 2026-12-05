@@ -9,11 +9,12 @@ test('foto resep lokal memiliki berkas JPEG dan atribusi sumber jika tersedia', 
   const recipeIds = new Set(recipes.map(recipe => recipe.id));
   const files = await readdir('public/food/hidangan');
   const photoFiles = [];
-  assert.ok(Object.keys(recipePhotos).length > 0);
+  assert.equal(Object.keys(recipePhotos).length, recipeIds.size);
   for (const [id, photo] of Object.entries(recipePhotos)) {
     assert.ok(recipeIds.has(id));
     assert.equal(photo.file, '/food/hidangan/' + id + '.jpg');
-    if (photo.source) {
+    if (photo.source) assert.equal(new URL(photo.source).protocol, 'https:');
+    if (photo.license || photo.licenseUrl || photo.author) {
       assert.match(photo.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       assert.match(photo.licenseUrl, /^https?:\/\/creativecommons\.org\//);
       assert.ok(photo.author.trim() && photo.license.trim());

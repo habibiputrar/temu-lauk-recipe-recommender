@@ -111,6 +111,7 @@ summary{cursor:pointer;color:var(--ink);font-weight:700;padding:.65rem 0;min-hei
 .card-link{display:block;color:inherit;text-decoration:none;height:100%;outline-offset:-4px}
 .card-link:hover h3{text-decoration:underline;text-underline-offset:.2em}
 .recipe-media{position:relative;margin:0;min-width:0}
+.recipe-image-caption{position:absolute;bottom:.4rem;left:.4rem;border-radius:6px;padding:.15rem .4rem;background:#2b010b;color:#fffaf8;font-size:.75rem;font-weight:700}
 .recipe-image,.recipe-placeholder{width:100%;height:154px}
 .recipe-card .recipe-media,.recipe-card .recipe-placeholder{aspect-ratio:16 / 8;height:auto}
 .recipe-card .recipe-image{height:100%}
