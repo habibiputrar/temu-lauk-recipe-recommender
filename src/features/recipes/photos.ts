@@ -91,5 +91,61 @@ export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
     "author": "Midori",
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-1": {
+    "file": "/food/hidangan/idr-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Klepon_Khas_Tulungagung.jpg",
+    "author": "Robijuniarta",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-139": {
+    "file": "/food/hidangan/idr-139.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_rica-rica_2.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-150": {
+    "file": "/food/hidangan/idr-150.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lontong_Balap.jpg",
+    "author": "Abdisaverio",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-18": {
+    "file": "/food/hidangan/idr-18.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kue_cubit.jpg",
+    "author": "Serenity",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "idr-23": {
+    "file": "/food/hidangan/idr-23.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pelecing_kangkung.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-48": {
+    "file": "/food/hidangan/idr-48.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:6._Wingko_Babat_3.jpg",
+    "author": "Danangtrihartanto",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-5": {
+    "file": "/food/hidangan/idr-5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pempek_Kuah_Cuko.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-52": {
+    "file": "/food/hidangan/idr-52.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tahu_Campur_2.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 };
