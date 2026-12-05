@@ -2,7 +2,7 @@
 
 Uji terakhir pada 4 Desember 2026 di Windows, dengan Chrome 158.0.8127.89, Node.js 24.22.3, npm 11.19.1, dan Python 3.15.2.
 
-- `npm test` meluluskan 6 tes, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
+- `npm test` meluluskan 12 tes, termasuk validasi katalog, alias, filter, urutan hasil, pembanding skor Python dan JavaScript, serta format cadangan.
 - `npm run build` lulus. Vite mencatat peringatan `use client` dari dependensi.
 - `node scripts/browser-check.mjs` lulus di build lokal. Tidak ada error JavaScript atau respons aset gagal pada alur normal.
 
@@ -19,6 +19,10 @@ Tema gelap diuji setelah refresh dan saat pindah halaman di HP. Tab kategori bis
 [Desktop terang](screenshots/beranda-desktop.png) · [HP terang](screenshots/beranda-ponsel.png) · [Desktop gelap](screenshots/beranda-gelap-desktop.png) · [HP gelap](screenshots/beranda-gelap-ponsel.png) · [Panel filter](screenshots/filter-resep.png) · [Hasil cari](screenshots/hasil.png) · [Detail](screenshots/detail.png) · [Favorit kosong](screenshots/favorit-kosong.png)
 
 Uji fitur terbaru mencakup pencarian nama, batas bahan tambahan, dan lanjutan mode memasak setelah refresh pada tab yang sama.
+
+## Tanya Resep
+
+Tes membandingkan hasil chat dengan mesin rekomendasi yang sama. Percakapan mempertahankan bahan saat pengguna menambah tahu, menghindari santan, mengubah urutan, meminta pilihan berikutnya, dan membuka resep kedua. Pencarian baru memulai percakapan kosong. Aturan sederhana mengikuti nama bahan dan sinonim dari katalog. Tingkat pedas, gizi, dan durasi belum menjadi filter.
 
 ## Catatan hasil cari
 

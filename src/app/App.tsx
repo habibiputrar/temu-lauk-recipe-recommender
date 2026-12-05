@@ -3,6 +3,8 @@ import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-rout
 import { Heart, Moon, PackageOpen, Search, ShoppingBasket, Sun } from 'lucide-react';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { PantryPage } from '../features/pantry/PantryPage';
+import { ChatPanel } from '../features/recipe-chat/ChatPanel';
+import { ChatTrigger } from '../features/recipe-chat/ChatTrigger';
 import { RecipePage } from '../features/recipes/RecipePage';
 import { SearchPage } from '../features/recipes/SearchPage';
 import { ShoppingPage } from '../features/shopping-list/ShoppingPage';
@@ -30,6 +32,7 @@ export function App() {
   const [catalog, setCatalog] = useState<Dataset>();
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [chatOpen, setChatOpen] = useState(false);
   const [notice, setNotice] = useState({ text: '', revision: 0 });
   const [pending, setPending] = useState<ShoppingItem[]>([]);
   const { notes, change, warning } = useNotes();
@@ -57,7 +60,7 @@ export function App() {
     const page = navigation.find(item => item.to === location.pathname);
     const recipe = catalog?.recipes.find(item => '/resep/' + item.id === location.pathname);
     const title = recipe?.title ?? page?.label;
-    document.title = title && location.pathname !== '/' ? title + ' · Temu Lauk' : 'Temu Lauk';
+    document.title = title && location.pathname !== '/' ? title + ' | Temu Lauk' : 'Temu Lauk';
   }, [location.pathname, catalog]);
   useEffect(() => {
     if (!notice.text) return;
@@ -67,6 +70,14 @@ export function App() {
 
   function announce(text: string) {
     setNotice(current => ({ text, revision: current.revision + 1 }));
+  }
+  function retryCatalog() {
+    setError(false);
+    setAttempt(current => current + 1);
+  }
+  function closeChat() {
+    setChatOpen(false);
+    requestAnimationFrame(() => document.getElementById('tanya-resep-button')?.focus({ preventScroll: true }));
   }
   function toggle(id: string) {
     const saved = notes.favorites.some(item => item.recipeId === id);
@@ -108,8 +119,9 @@ export function App() {
 
   const fallback = <section className="wrap interior">
     {error ? <div className="empty" role="alert"><p>Resep belum bisa dimuat. Coba lagi.</p>
-      <button className="button primary" onClick={() => { setError(false); setAttempt(attempt + 1); }}>Coba lagi</button></div>
+      <button className="button primary" onClick={retryCatalog}>Coba lagi</button></div>
       : <div role="status"><p>Memuat resep…</p><div className="skeleton" aria-hidden="true" /></div>}
+    {location.pathname === '/' && <ChatTrigger open={chatOpen} onClick={() => setChatOpen(true)} />}
   </section>;
   function links(mobile: boolean) {
     return navigation.map(({ to, label, mobile: short, icon: Icon }) => <NavLink key={to} to={to} end
@@ -139,7 +151,8 @@ export function App() {
         </div>
       </div>}
       <Routes>
-        <Route path="/" element={catalog ? <SearchPage data={catalog} favorites={notes.favorites} pantry={notes.pantry} toggle={toggle} /> : fallback} />
+        <Route path="/" element={catalog ? <SearchPage data={catalog} favorites={notes.favorites} pantry={notes.pantry} toggle={toggle}
+          chatOpen={chatOpen} onOpenChat={() => setChatOpen(true)} /> : fallback} />
         <Route path="/resep/:id" element={catalog ? <RecipeRoute catalog={catalog} notes={notes} toggle={toggle} addShopping={addShopping} /> : fallback} />
         <Route path="/favorit" element={catalog ? <FavoritesPage recipes={catalog.recipes} favorites={notes.favorites} toggle={toggle} /> : fallback} />
         <Route path="/isi-dapur" element={catalog ? <PantryPage ingredients={catalog.ingredients} notes={notes}
@@ -165,6 +178,8 @@ export function App() {
       </div>
     </footer>
     <nav className="mobile-nav" aria-label="Navigasi utama">{links(true)}</nav>
+    <ChatPanel open={chatOpen && location.pathname === '/'} onClose={closeChat}
+      dataset={catalog} failed={error} retry={retryCatalog} pantry={notes.pantry} favorites={notes.favorites} toggleFavorite={toggle} />
     <div className="toast" role="status" aria-live="polite">{notice.text && <span key={notice.revision}>{notice.text}</span>}</div>
   </>;
 }

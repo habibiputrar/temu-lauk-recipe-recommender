@@ -3,14 +3,16 @@ import { useNavigationType, useSearchParams } from 'react-router-dom';
 import { Check, CookingPot, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { IngredientPicker } from '../../components/IngredientPicker';
 import { RecipeCard } from '../../components/RecipeCard';
+import { ChatTrigger } from '../recipe-chat/ChatTrigger';
 import { expandIngredients, normalizeSearch, recommend, type Order } from '../recommendations/rank';
 import type { Dataset, Favorite, PantryItem } from '../../types/data';
 
 const categories = ['Semua resep', 'Masakan utama', 'Pembuka', 'Kue dan camilan', 'Minuman'];
 const suggestedIngredients = ['ayam', 'telur', 'tahu', 'tempe', 'wortel'];
 
-export function SearchPage({ data, favorites, pantry, toggle }: {
+export function SearchPage({ data, favorites, pantry, toggle, chatOpen, onOpenChat }: {
   data: Dataset; favorites: Favorite[]; pantry: PantryItem[]; toggle: (id: string) => void;
+  chatOpen: boolean; onOpenChat: () => void;
 }) {
   const [params, setParams] = useSearchParams();
   const navType = useNavigationType();
@@ -119,6 +121,7 @@ export function SearchPage({ data, favorites, pantry, toggle }: {
             {!!pantryIds.length && <button type="button" className="text-button" onClick={() =>
               update('bahan', [...new Set([...selected, ...pantryIds])], queried)}>Pakai bahan dari Isi Dapur</button>}
           </form>
+          <ChatTrigger open={chatOpen} onClick={onOpenChat} />
         </div>
       </div>
     </section>
