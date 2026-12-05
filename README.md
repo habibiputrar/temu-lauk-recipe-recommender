@@ -1,6 +1,8 @@
 # Temu Lauk
 
-Temu Lauk mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Masukkan bahan, lihat resep yang cocok, lalu cek apa yang masih perlu dibeli. [Buka Temu Lauk](https://temu-lauk.vercel.app/)
+Temu Lauk mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Masukkan bahan, lihat resep yang cocok, lalu cek apa yang masih perlu dibeli.
+
+**Demo:** [Temu Lauk di Vercel](https://temu-lauk.vercel.app/)
 
 ## Fitur
 
