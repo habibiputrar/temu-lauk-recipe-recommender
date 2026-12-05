@@ -147,5 +147,404 @@ export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
     "author": "Gunawan Kartapranata",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-  }
+  },
+  "idr-53": {
+    "file": "/food/hidangan/idr-53.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Combro_2.jpg",
+    "author": "Yuriandrian85",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-132": {
+    "file": "/food/hidangan/idr-132.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendeng_balado.JPG",
+    "author": "Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "idr-124": {
+    "file": "/food/hidangan/idr-124.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Papeda,_Kuah_Kuning,_Ikan_Tude_Bakar_2.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-156": {
+    "file": "/food/hidangan/idr-156.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ketupat_Kandangan_ikan_haruan.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-143": {
+    "file": "/food/hidangan/idr-143.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tekwan.JPG",
+    "author": "Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "idr-55": {
+    "file": "/food/hidangan/idr-55.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rujak_Cingur.jpg",
+    "author": "Gunkarta at English Wikipedia",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-93": {
+    "file": "/food/hidangan/idr-93.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuliner_Coto_Makassar.jpg",
+    "author": "Iyrafeeasrul",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-131": {
+    "file": "/food/hidangan/idr-131.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gence_Ruan.JPG",
+    "author": "Ezagren",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-89": {
+    "file": "/food/hidangan/idr-89.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sekoteng_ginger_drink.JPG",
+    "author": "Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "idr-122": {
+    "file": "/food/hidangan/idr-122.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_Kelapa_Muda.JPG",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-10": {
+    "file": "/food/hidangan/idr-10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Slice_of_Amparan_Tatak_001.jpg",
+    "author": "Tim WikiPuluran - WikiBanua",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-114": {
+    "file": "/food/hidangan/idr-114.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Teh_Tarik.jpg",
+    "author": "Jonathan Lin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "idr-113": {
+    "file": "/food/hidangan/idr-113.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Binte_Biluhuta.jpg",
+    "author": "Supardisahabu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-74": {
+    "file": "/food/hidangan/idr-74.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Serabi-01.jpg",
+    "author": "Ivan Lanin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "idr-127": {
+    "file": "/food/hidangan/idr-127.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sate_kambing_dan_nasi.jpg",
+    "author": "Orangescale Studio from Jogjakarta, Indonesia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "idr-26": {
+    "file": "/food/hidangan/idr-26.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mie_Aceh_with_beef.jpg",
+    "author": "Yasmina Haryono",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "idr-106": {
+    "file": "/food/hidangan/idr-106.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Satay_Lilit.jpg",
+    "author": "boo licious",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-37": {
+    "file": "/food/hidangan/idr-37.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sate_Padang2.JPG",
+    "author": "Sakurai Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-61": {
+    "file": "/food/hidangan/idr-61.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:A_few_bagaes_in_a_basket.jpg",
+    "author": "Swoodmood",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-96": {
+    "file": "/food/hidangan/idr-96.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mie_Celor.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-42": {
+    "file": "/food/hidangan/idr-42.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Babi_guling.jpg",
+    "author": "Rollan Budi from Vancouver, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "idr-133": {
+    "file": "/food/hidangan/idr-133.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mie_Bancir_dengan_Telur_Itik.JPG",
+    "author": "Ezagren",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-146": {
+    "file": "/food/hidangan/idr-146.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Opor_Ayam_Telur_Pindang.JPG",
+    "author": "Sakurai Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-147": {
+    "file": "/food/hidangan/idr-147.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bubur_Gunting_Singkawang.jpg",
+    "author": "Zhilal Darma",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-151": {
+    "file": "/food/hidangan/idr-151.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pallubasa.jpg",
+    "author": "Cahyo Ramadhani",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-41": {
+    "file": "/food/hidangan/idr-41.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Babi_Panggang_Karo.jpg",
+    "author": "Lim Natee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-27": {
+    "file": "/food/hidangan/idr-27.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jenang_asli_Kudus.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-13": {
+    "file": "/food/hidangan/idr-13.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gulai_ayam3.jpg",
+    "author": "Sonia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-54": {
+    "file": "/food/hidangan/idr-54.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_Kacang_Merah_Khas_Palembang.jpg",
+    "author": "Aqilla Rahmi",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "idr-84": {
+    "file": "/food/hidangan/idr-84.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Minyak_Palembang_3.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-47": {
+    "file": "/food/hidangan/idr-47.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pisang_goreng.jpg",
+    "author": "Cendy00",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "idr-20": {
+    "file": "/food/hidangan/idr-20.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_rica-rica_2.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-39": {
+    "file": "/food/hidangan/idr-39.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gudeg_Jogja.jpg",
+    "author": "Eny Santiati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-129": {
+    "file": "/food/hidangan/idr-129.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_Tangkap_khas_Aceh.jpg",
+    "author": "TutorialProyekWiki",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-57": {
+    "file": "/food/hidangan/idr-57.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pindang_Patin_Palembang_1.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-155": {
+    "file": "/food/hidangan/idr-155.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bakso_Daging_Sapi.jpg",
+    "author": "Christian Losari",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-111": {
+    "file": "/food/hidangan/idr-111.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_Teler_1.jpg",
+    "author": "Astari28",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-71": {
+    "file": "/food/hidangan/idr-71.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bir_Pletok_dan_Kerak_Telor_20240622_112819.jpg",
+    "author": "Naval Scene",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-6": {
+    "file": "/food/hidangan/idr-6.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rendang_daging_sapi_asli_Padang.JPG",
+    "author": "Midori",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "idr-9": {
+    "file": "/food/hidangan/idr-9.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_Campur.jpg",
+    "author": "mita1409",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-58": {
+    "file": "/food/hidangan/idr-58.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Klapertart.jpg",
+    "author": "Tumanisme",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-25": {
+    "file": "/food/hidangan/idr-25.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lupis.jpg",
+    "author": "suhakri_hsu",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-145": {
+    "file": "/food/hidangan/idr-145.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cakalang_fufu.JPG",
+    "author": "Sakurai Midori",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-102": {
+    "file": "/food/hidangan/idr-102.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambal_colo-colo.jpg",
+    "author": "M.akbar.raf",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-75": {
+    "file": "/food/hidangan/idr-75.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendeng_Batokok.jpg",
+    "author": "English Department",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-56": {
+    "file": "/food/hidangan/idr-56.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_pecel.jpg",
+    "author": "Desinta Mega",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "idr-81": {
+    "file": "/food/hidangan/idr-81.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Acar_mentimun.jpg",
+    "author": "tokyofoodcast.com",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-17": {
+    "file": "/food/hidangan/idr-17.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuih_bangkit.jpg",
+    "author": "ProjectManhattan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-73": {
+    "file": "/food/hidangan/idr-73.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Es_jeruk.jpg",
+    "author": "Unknown authorUnknown author",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "idr-40": {
+    "file": "/food/hidangan/idr-40.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_bakar_bumbu_rujak.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-85": {
+    "file": "/food/hidangan/idr-85.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kue_putu.jpg",
+    "author": "GenPI.co",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-101": {
+    "file": "/food/hidangan/idr-101.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Papeda_kuah_kuning.jpg",
+    "author": "Ana Ainina",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "idr-32": {
+    "file": "/food/hidangan/idr-32.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambal_Matah_Bali.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-119": {
+    "file": "/food/hidangan/idr-119.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambal_matah.jpg",
+    "author": "ちちゃ",
+    "license": "CC BY 2.1 jp",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/deed.en"
+  },
+  "idr-78": {
+    "file": "/food/hidangan/idr-78.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sambal_Goreng_Ati.jpg",
+    "author": "fitri agung from Pekanbaru, Riau, Indonesia, Indonesia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "idr-153": {
+    "file": "/food/hidangan/idr-153.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nasi_Campur_Bali_Ayam_Betutu.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "idr-118": {
+    "file": "/food/hidangan/idr-118.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ayam_Betutu.jpg",
+    "author": "m4sh.3d",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
 };
