@@ -67,7 +67,7 @@ export function AuthPage({ account, path, logo }: {
           : !client ? <p className="auth-feedback" role="status">{failed ? 'Layanan akun belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.' : 'Login belum tersedia. Kamu tetap bisa memakai Temu Lauk sebagai tamu.'}</p>
           : <>
             <form className="auth-form" onSubmit={submit} aria-busy={busy}>
-              <label className="auth-field">Email<input type="email" name="email" autoComplete="username" placeholder="nama@contoh.com" required /></label>
+              <label className="auth-field">Email<input type="email" name="email" autoComplete="username" placeholder="@example.com" required /></label>
               {!reset && <div className="auth-field">
                 <label htmlFor="auth-password">Kata sandi</label>
                 <div className="auth-password">
