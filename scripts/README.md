@@ -1,8 +1,27 @@
-# Skrip
+# Skrip proyek
 
-- `prepare_dataset.py` menyiapkan katalog, manifest, dan laporan audit dari berkas JSONL sumber.
-- `npm test` memeriksa kontrak data, rekomendasi, dan cadangan, termasuk perbandingan dengan `reference_rank.py`.
-- `node scripts/evaluate-recommendations.mjs` membandingkan tiga metode pada enam kueri dengan resep acuan.
-- `node scripts/browser-check.mjs` menguji aplikasi yang sedang berjalan di `http://127.0.0.1:4173`. Gunakan `TEMULAUK_URL` untuk mengganti URL dan `TEMULAUK_BROWSER` untuk menunjuk ke instalasi Chrome lokal. Jika belum tersedia, instal Chromium milik Playwright dengan `npx playwright install chromium`.
+Jalankan perintah di bawah dari folder utama repositori.
 
-[Sumber data](../docs/sumber-data.md) · [Hasil pengujian](../docs/hasil-pengujian.md)
+| Perintah | Tujuan |
+| --- | --- |
+| `npm test` | Menguji kontrak katalog, rekomendasi, Tanya Resep, foto, dan format cadangan |
+| `npm run typecheck` | Memeriksa tipe TypeScript |
+| `npm run build` | Memeriksa tipe dan menghasilkan build di `dist/` |
+| `python scripts/prepare_dataset.py --help` | Melihat argumen untuk ekspor katalog, manifest, dan audit |
+| `node scripts/evaluate-recommendations.mjs` | Membandingkan baseline, TF-IDF, dan metode aplikasi pada enam kueri acuan |
+
+`reference_rank.py` dipanggil oleh tes untuk membandingkan hasil cosine dengan implementasi Python. Evaluasi enam kueri melaporkan Hit@3 dan MRR pada sampel regresi.
+
+## Uji di browser
+
+Setelah build, jalankan `npm run preview` di terminal pertama. Buka terminal kedua untuk menjalankan tes berikut.
+
+```sh
+npx playwright install chromium
+node scripts/browser-check.mjs
+node scripts/chat-browser-check.mjs
+```
+
+Kedua skrip memakai `http://127.0.0.1:4173` secara default. Atur `TEMULAUK_URL` untuk menguji URL lain atau `TEMULAUK_BROWSER` jika memakai Chrome yang sudah terpasang. Skrip uji antarmuka menyimpan screenshot di `data/processed/screenshots/`, kecuali `TEMULAUK_SCREENSHOTS` diatur ke lokasi lain.
+
+[Notebook pengolahan data](../notebooks/pengolahan-dan-pengujian-data.ipynb) | [Catatan pengujian](../docs/hasil-pengujian.md)

@@ -1,19 +1,37 @@
 # Temu Lauk
 
-Temu Lauk membantu mencari resep masakan Indonesia dari bahan yang ada di rumah. Pilih bahan, lihat apa yang masih kurang, lalu buka resepnya. Favorit, Isi Dapur, dan daftar Belanja tersimpan di browser untuk tamu. Pengguna yang masuk dapat menyinkronkan catatan ke akun.
+Temu Lauk mencari resep masakan Indonesia dari bahan yang tersedia di rumah. Masukkan bahan, lihat resep yang cocok, lalu cek apa yang masih perlu dibeli. [Buka Temu Lauk](https://temu-lauk.vercel.app/)
 
-[Buka Temu Lauk](https://temu-lauk.vercel.app)
+## Fitur
 
-## Menjalankan proyek
+- **Cari Resep.** Pilih bahan, cari nama hidangan, hindari bahan tertentu, atau urutkan hasil berdasarkan tambahan bahan paling sedikit.
+- **Tanya Resep.** Cari lewat percakapan bahasa Indonesia, misalnya “Aku punya ayam dan tahu, tanpa santan”. Pencarian memakai katalog dan mesin rekomendasi yang sama dengan halaman utama. Percakapan dikenali lewat pola kalimat dan alias bahan.
+- **Isi Dapur, Favorit, dan Belanja.** Simpan bahan dan resep, lalu tambahkan bahan yang kurang ke daftar belanja. Catatan tamu disimpan di browser. Pengguna yang masuk bisa menyinkronkan catatan melalui akun.
+- **Detail dan mode memasak.** Lihat bahan yang diperlukan dan ikuti langkah memasak satu per satu. Aplikasi mendukung tema terang dan gelap.
 
-Pakai Node.js 22.12+ atau 24.
+## Menjalankan secara lokal
+
+Siapkan Node.js 22.12+ atau 24. Python diperlukan jika ingin mengolah dataset dan menjalankan tes pembanding.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Pakai `npm run build` untuk membuat folder `dist/` dan `npm run preview` untuk mencobanya. Kalau PowerShell memblokir skrip npm, pakai `npm.cmd`. Python diperlukan untuk mengolah data dan menjalankan tes pembanding.
+Buka alamat yang ditampilkan oleh Vite. Jika PowerShell memblokir skrip npm, jalankan perintah dengan `npm.cmd`.
+
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run typecheck` | Memeriksa tipe TypeScript |
+| `npm test` | Menjalankan tes data, rekomendasi, chat, dan foto |
+| `npm run build` | Membuat build produksi di `dist/` |
+| `npm run preview` | Membuka pratinjau build produksi |
+
+## Data dan pemeringkatan
+
+Katalog berisi **160 resep** dan **369 bahan unik**. Setiap resep punya gambar. Enam gambar diberi label **Ilustrasi** karena kecocokan hidangan atau variannya belum terverifikasi. Sumber gambar tersedia di halaman detail jika tercatat. [Sumber dan atribusi data](docs/sumber-data.md)
+
+Hasil diperingkat dengan TF-IDF dan cosine similarity bersama jumlah bahan cocok, alias, dan kecocokan judul. Angka pada kartu menunjukkan jumlah bahan yang tersedia dan bahan yang masih kurang. [Notebook pengolahan dan pengujian](notebooks/pengolahan-dan-pengujian-data.ipynb)
 
 ## Mengaktifkan akun Firebase
 
@@ -30,12 +48,11 @@ Untuk uji lokal, jalankan emulator Auth dan Firestore dengan `firebase emulators
 
 Jalankan `node scripts/account-browser-check.mjs` saat kedua proses aktif. Tes memakai dua konteks browser dan akun sementara di emulator.
 
-## Dokumentasi
+## Dokumentasi proyek
 
-Aplikasi memakai 160 resep dari dataset LorthGyu yang berlisensi MIT. [Dataset](https://huggingface.co/datasets/LorthGyu/indonesian-recipes) · [Atribusi](public/data/NOTICE.txt)
-
-- [Notebook pengolahan dan pengujian data](notebooks/pengolahan-dan-pengujian-data.ipynb)
-- [Data resep dan cara ekspor](docs/sumber-data.md)
-- [Pembagian kerja dua minggu](docs/progres-implementasi.md)
-- [Catatan uji dan screenshot](docs/hasil-pengujian.md)
-- [Struktur folder](docs/struktur-folder.md) · [Kamus data](docs/kamus-data.md) · [ERD](docs/diagrams/ERD.md)
+- [Cara menjalankan notebook](notebooks/README.md)
+- [Folder data dan hasil audit](data/README.md)
+- [Katalog produksi](public/data/README.md)
+- [Skrip dan perintah uji](scripts/README.md)
+- [Struktur folder](docs/struktur-folder.md) | [Kamus data](docs/kamus-data.md) | [ERD](docs/diagrams/ERD.md)
+- [Catatan pengujian](docs/hasil-pengujian.md) | [Progres implementasi](docs/progres-implementasi.md)
