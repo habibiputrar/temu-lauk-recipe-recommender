@@ -151,9 +151,9 @@ export function App() {
     <header className="header"><div className="wrap header-inner">
       <Link to="/" className="logo"><img src={logo} width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
-      {accountConfigured && <NavLink to="/akun" className="account-link">
-        <UserRound size={20} aria-hidden="true" />{account.user ? 'Akun' : 'Masuk'}
-      </NavLink>}
+      <NavLink to="/akun" className="account-link">
+        <UserRound size={20} aria-hidden="true" />{accountConfigured && !account.user ? 'Masuk' : 'Akun'}
+      </NavLink>
       <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
         onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
         {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}

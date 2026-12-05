@@ -68,7 +68,7 @@ export function AccountPage({ account, sync }: {
   }
 
   return <section className="wrap interior">
-    <h1>{user ? 'Akun saya' : mode === 'register' ? 'Daftar akun' : mode === 'reset' ? 'Atur ulang kata sandi' : 'Masuk ke Temu Lauk'}</h1>
+    <h1>{!client ? 'Akun Temu Lauk' : user ? 'Akun saya' : mode === 'register' ? 'Daftar akun' : mode === 'reset' ? 'Atur ulang kata sandi' : 'Masuk ke Temu Lauk'}</h1>
     <div className="account-panel panel">
       {!ready ? <p role="status">Memeriksa sesi akun…</p>
         : !client ? <p>{failed ? 'Layanan akun belum bisa dimuat. Muat ulang halaman untuk mencoba lagi.' : 'Login belum tersedia. Kamu tetap bisa memakai Temu Lauk sebagai tamu.'}</p>
