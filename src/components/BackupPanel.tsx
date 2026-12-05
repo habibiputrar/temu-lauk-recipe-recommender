@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { backupLimit, parseBackup, serialize, type Notes } from '../lib/storage';
 
-export function BackupPanel({ notes, replace }: { notes: Notes; replace: (notes: Notes) => void }) {
+export function BackupPanel({ notes, replace }: { notes: Notes; replace: (notes: Notes) => Promise<boolean> }) {
   const [candidate, setCandidate] = useState<Notes>();
+  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   function download() {
     const url = URL.createObjectURL(new Blob([serialize(notes)], { type: 'application/json' }));
@@ -35,7 +36,15 @@ export function BackupPanel({ notes, replace }: { notes: Notes; replace: (notes:
     </div>
     {candidate && <div className="notice">
       <p>Ganti catatan dengan {candidate.favorites.length} favorit, {candidate.pantry.length} bahan dapur, dan {candidate.shoppingList.length} item belanja?</p>
-      <button className="button primary" onClick={() => { replace(candidate); setCandidate(undefined); setMessage('Cadangan dimuat.'); }}>Ganti catatan</button>
+      <button className="button primary" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try {
+          if (await replace(candidate)) {
+            setCandidate(undefined);
+            setMessage('Cadangan dimuat.');
+          } else setMessage('Cadangan belum tersimpan. Coba lagi.');
+        } finally { setBusy(false); }
+      }}>Ganti catatan</button>
       <button className="text-button" onClick={() => setCandidate(undefined)}>Batalkan impor</button>
     </div>}
     {message && <p role="status">{message}</p>}

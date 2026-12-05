@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
-import { Heart, Moon, PackageOpen, Search, ShoppingBasket, Sun } from 'lucide-react';
+import { Heart, Moon, PackageOpen, Search, ShoppingBasket, Sun, UserRound } from 'lucide-react';
 import { FavoritesPage } from '../features/favorites/FavoritesPage';
 import { PantryPage } from '../features/pantry/PantryPage';
 import { ChatPanel } from '../features/recipe-chat/ChatPanel';
@@ -9,7 +9,9 @@ import { RecipePage } from '../features/recipes/RecipePage';
 import { SearchPage } from '../features/recipes/SearchPage';
 import { ShoppingPage } from '../features/shopping-list/ShoppingPage';
 import { loadDataset } from '../lib/dataset';
-import { useNotes } from '../lib/storage';
+import { AccountPage } from '../features/account/AccountPage';
+import { accountConfigured, useAccount, useAccountNotes } from '../features/account/useAccount';
+import type { Notes } from '../lib/storage';
 import type { Dataset, Recipe, ShoppingItem } from '../types/data';
 
 const navigation = [
@@ -35,7 +37,11 @@ export function App() {
   const [chatOpen, setChatOpen] = useState(false);
   const [notice, setNotice] = useState({ text: '', revision: 0 });
   const [pending, setPending] = useState<ShoppingItem[]>([]);
-  const { notes, change, warning } = useNotes();
+  const account = useAccount();
+  const noteStore = useAccountNotes(account);
+  const { notes, change, warning } = noteStore;
+  const accountId = account.user?.uid;
+  useEffect(() => setPending([]), [accountId]);
   const location = useLocation();
   const logo = theme === 'dark' ? '/brand/logo-horizontal-dark.png' : '/brand/logo-horizontal.png';
 
@@ -59,7 +65,7 @@ export function App() {
   useEffect(() => {
     const page = navigation.find(item => item.to === location.pathname);
     const recipe = catalog?.recipes.find(item => '/resep/' + item.id === location.pathname);
-    const title = recipe?.title ?? page?.label;
+    const title = recipe?.title ?? (location.pathname === '/akun' ? 'Akun' : page?.label);
     document.title = title && location.pathname !== '/' ? title + ' | Temu Lauk' : 'Temu Lauk';
   }, [location.pathname, catalog]);
   useEffect(() => {
@@ -79,14 +85,17 @@ export function App() {
     setChatOpen(false);
     requestAnimationFrame(() => document.getElementById('tanya-resep-button')?.focus({ preventScroll: true }));
   }
-  function toggle(id: string) {
+  async function toggle(id: string) {
+    if (notesPending) { announce('Tunggu catatan selesai dimuat.'); return; }
     const saved = notes.favorites.some(item => item.recipeId === id);
-    change(current => ({ ...current, favorites: current.favorites.some(item => item.recipeId === id)
+    const updated = await change(current => ({ ...current, favorites: saved
       ? current.favorites.filter(item => item.recipeId !== id)
-      : [...current.favorites, { recipeId: id, savedAt: new Date().toISOString() }] }));
-    announce(saved ? 'Dihapus dari favorit.' : 'Disimpan ke favorit.');
+      : current.favorites.some(item => item.recipeId === id) ? current.favorites
+        : [...current.favorites, { recipeId: id, savedAt: new Date().toISOString() }] }));
+    if (updated) announce(saved ? 'Dihapus dari favorit.' : 'Disimpan ke favorit.');
   }
   function addShopping(rows: Recipe['ingredients']) {
+    if (notesPending) { announce('Tunggu catatan selesai dimuat.'); return; }
     const names = new Map(catalog?.ingredients.map(item => [item.id, item.name]));
     const added = rows.map(row => ({
       id: crypto.randomUUID(), ingredientId: row.ingredientId, label: names.get(row.ingredientId) ?? row.originalText,
@@ -98,8 +107,8 @@ export function App() {
     }
     saveShopping(added, true);
   }
-  function saveShopping(items: ShoppingItem[], merge: boolean) {
-    change(current => {
+  async function saveShopping(items: ShoppingItem[], merge: boolean) {
+    const updated = await change(current => {
       const shoppingList = [...current.shoppingList];
       for (const item of items) {
         const index = merge ? shoppingList.findIndex(row => !row.checked && row.ingredientId === item.ingredientId) : -1;
@@ -113,9 +122,16 @@ export function App() {
       }
       return { ...current, shoppingList };
     });
+    if (!updated) return;
     setPending([]);
     announce('Bahan ditambahkan ke belanja.');
   }
+
+  const notesPending = !account.ready || (Boolean(accountId) && !noteStore.loaded);
+  const notesFallback = <section className="wrap interior">
+    <p role="status">Memuat catatan…</p>
+    {accountId && <button className="button secondary" onClick={noteStore.retry}>Muat ulang catatan</button>}
+  </section>;
 
   const fallback = <section className="wrap interior">
     {error ? <div className="empty" role="alert"><p>Resep belum bisa dimuat. Coba lagi.</p>
@@ -135,6 +151,9 @@ export function App() {
     <header className="header"><div className="wrap header-inner">
       <Link to="/" className="logo"><img src={logo} width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
+      {accountConfigured && <NavLink to="/akun" className="account-link">
+        <UserRound size={20} aria-hidden="true" />{account.user ? 'Akun' : 'Masuk'}
+      </NavLink>}
       <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
         onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
         {theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
@@ -151,14 +170,15 @@ export function App() {
         </div>
       </div>}
       <Routes>
+        <Route path="/akun" element={<AccountPage account={account} sync={noteStore} />} />
         <Route path="/" element={catalog ? <SearchPage data={catalog} favorites={notes.favorites} pantry={notes.pantry} toggle={toggle}
           chatOpen={chatOpen} onOpenChat={() => setChatOpen(true)} /> : fallback} />
         <Route path="/resep/:id" element={catalog ? <RecipeRoute catalog={catalog} notes={notes} toggle={toggle} addShopping={addShopping} /> : fallback} />
-        <Route path="/favorit" element={catalog ? <FavoritesPage recipes={catalog.recipes} favorites={notes.favorites} toggle={toggle} /> : fallback} />
-        <Route path="/isi-dapur" element={catalog ? <PantryPage ingredients={catalog.ingredients} notes={notes}
+        <Route path="/favorit" element={notesPending ? notesFallback : catalog ? <FavoritesPage recipes={catalog.recipes} favorites={notes.favorites} toggle={toggle} /> : fallback} />
+        <Route path="/isi-dapur" element={notesPending ? notesFallback : catalog ? <PantryPage key={accountId ?? "guest"} ingredients={catalog.ingredients} notes={notes}
           replaceNotes={value => change(() => value, true)}
           change={update => change(current => ({ ...current, pantry: update(current.pantry) }))} /> : fallback} />
-        <Route path="/belanja" element={<ShoppingPage items={notes.shoppingList}
+        <Route path="/belanja" element={notesPending ? notesFallback : <ShoppingPage key={accountId ?? "guest"} items={notes.shoppingList}
           change={update => change(current => ({ ...current, shoppingList: update(current.shoppingList) }))} />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
@@ -185,7 +205,7 @@ export function App() {
 }
 
 function RecipeRoute({ catalog, notes, toggle, addShopping }: {
-  catalog: Dataset; notes: ReturnType<typeof useNotes>['notes']; toggle: (id: string) => void;
+  catalog: Dataset; notes: Notes; toggle: (id: string) => void;
   addShopping: (items: Recipe['ingredients']) => void;
 }) {
   const { id } = useParams();

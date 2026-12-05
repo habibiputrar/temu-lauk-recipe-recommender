@@ -10,7 +10,7 @@ import type { Ingredient, PantryItem } from '../../types/data';
 export function PantryPage({ ingredients, notes, replaceNotes, change }: {
   ingredients: Ingredient[];
   notes: Notes;
-  replaceNotes: (notes: Notes) => void;
+  replaceNotes: (notes: Notes) => Promise<boolean>;
   change: (update: (items: PantryItem[]) => PantryItem[]) => void;
 }) {
   const items = notes.pantry;

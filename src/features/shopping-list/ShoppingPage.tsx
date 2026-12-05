@@ -36,7 +36,10 @@ export function ShoppingPage({ items, change }: {
             }}>Hapus yang selesai</button>}</div>
           <ul className={'notes' + (checked ? ' checked' : '')}>{group.map(item => <li key={item.id}>
             <input type="checkbox" aria-label={item.label + ' sudah dibeli'} checked={item.checked}
-              onChange={event => change(rows => rows.map(row => row.id === item.id ? { ...row, checked: event.target.checked } : row))} />
+              onChange={event => {
+                const nextChecked = event.currentTarget.checked;
+                change(rows => rows.map(row => row.id === item.id ? { ...row, checked: nextChecked } : row));
+              }} />
             <NoteEditor label={item.label} quantity={item.quantityText} editableLabel={!item.ingredientId}
               update={(label, quantity) => change(rows => rows.map(row => row.id === item.id ?
                 { ...row, label, quantityText: quantity || undefined } : row))}

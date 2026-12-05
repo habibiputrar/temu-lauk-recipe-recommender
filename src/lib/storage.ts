@@ -92,3 +92,5 @@ export function useNotes() {
 
   return { ...state, change };
 }
+
+export { empty as emptyNotes };
