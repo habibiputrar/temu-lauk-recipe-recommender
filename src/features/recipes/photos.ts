@@ -547,4 +547,39 @@ export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
+  "idr-3": {
+    "file": "/food/hidangan/idr-3.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rawon_khas_Jawa_Timur.jpg",
+    "author": "Raflinoer32",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-16": {
+    "file": "/food/hidangan/idr-16.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lumpia_Semarang.jpg",
+    "author": "Wah333",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-7": {
+    "file": "/food/hidangan/idr-7.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Laksan_1.jpg",
+    "author": "Gunawan Kartapranata",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-82": {
+    "file": "/food/hidangan/idr-82.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wedang_Ronde_di_Malioboro.jpg",
+    "author": "Daniatin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "idr-64": {
+    "file": "/food/hidangan/idr-64.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:NasiKucing.jpg",
+    "author": "remas.nu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
 };
