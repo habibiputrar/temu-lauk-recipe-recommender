@@ -34,6 +34,7 @@ Jalankan `node scripts/account-browser-check.mjs` saat kedua proses aktif. Tes m
 
 Aplikasi memakai 160 resep dari dataset LorthGyu yang berlisensi MIT. [Dataset](https://huggingface.co/datasets/LorthGyu/indonesian-recipes) · [Atribusi](public/data/NOTICE.txt)
 
+- [Notebook pengolahan dan pengujian data](notebooks/pengolahan-dan-pengujian-data.ipynb)
 - [Data resep dan cara ekspor](docs/sumber-data.md)
 - [Pembagian kerja dua minggu](docs/progres-implementasi.md)
 - [Catatan uji dan screenshot](docs/hasil-pengujian.md)
