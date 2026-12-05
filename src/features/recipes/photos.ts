@@ -1,6 +1,10 @@
-type RecipePhoto = { file: string; source: string; author: string; license: string; licenseUrl: string };
+type RecipePhoto = { file: string } & (
+  | { source: string; author: string; license: string; licenseUrl: string }
+  | { source?: never }
+);
 
 export const recipePhotos: Partial<Record<string, RecipePhoto>> = {
+  "idr-105": { file: "/food/hidangan/idr-105.jpg" },
   "idr-12": {
     "file": "/food/hidangan/idr-12.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Sop_Konro.JPG",

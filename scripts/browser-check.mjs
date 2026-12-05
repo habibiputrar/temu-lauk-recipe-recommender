@@ -31,8 +31,14 @@ try {
   const sateCard = page.locator('.recipe-card').filter({ has: page.getByRole('heading', { name: 'Sate Ayam Madura', exact: true }) });
   assert.equal(await sateCard.getByRole('img').getAttribute('src'), '/food/hidangan/idr-90.jpg');
   const avocadoCard = page.locator('.recipe-card').filter({ has: page.getByRole('heading', { name: 'Avocado Coffee', exact: true }) });
-  await avocadoCard.getByText('Foto belum tersedia', { exact: true }).waitFor();
-  assert.equal(await avocadoCard.getByRole('img').count(), 0);
+  const avocadoPhoto = avocadoCard.getByRole('img', { name: 'Avocado Coffee' });
+  assert.equal(await avocadoPhoto.getAttribute('src'), '/food/hidangan/idr-105.jpg');
+  await avocadoPhoto.scrollIntoViewIfNeeded();
+  assert.equal(await avocadoPhoto.evaluate(async image => {
+    await image.decode();
+    return image.naturalWidth;
+  }), 800);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.evaluate(() => document.fonts.ready);
   const initialRequests = responses.length;
   await page.screenshot({ path: screenshots + '/beranda-desktop.png', animations: 'disabled' });
