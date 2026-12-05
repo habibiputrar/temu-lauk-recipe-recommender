@@ -241,8 +241,5 @@ dialog p{margin:1rem 0 1.4rem}
 .account-link:hover,.account-link[aria-current="page"]{text-decoration:underline;text-underline-offset:.25em}
 .account-panel{max-width:34rem;padding:clamp(1rem,4vw,2rem)}
 .account-panel p{overflow-wrap:anywhere}
-.account-form{display:grid;gap:1rem;margin-block:1rem}
-.account-form .button{justify-self:start}
-.account-actions{margin-block:.5rem}
 .account-email{font-weight:700}
 @media(max-width:760px){.account-link{margin-inline-start:auto}.account-link+.theme-toggle{margin-inline-start:0}}

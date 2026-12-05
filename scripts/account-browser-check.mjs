@@ -29,10 +29,14 @@ try {
   const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await addShopping(desktop, 'Catatan tamu');
   await desktop.getByRole('link', { name: 'Masuk', exact: true }).click();
-  await desktop.getByRole('button', { name: 'Daftar akun' }).click();
+  await desktop.getByRole('link', { name: 'Daftar akun' }).click();
+  assert.equal(new URL(desktop.url()).pathname, '/daftar');
   await desktop.getByLabel('Email').fill(email);
-  await desktop.getByLabel('Kata sandi').fill(password);
-  await desktop.getByRole('button', { name: 'Daftar', exact: true }).click();
+  await desktop.getByLabel('Kata sandi', { exact: true }).fill(password);
+  await desktop.getByRole('button', { name: 'Tampilkan kata sandi' }).click();
+  assert.equal(await desktop.locator('#auth-password').getAttribute('type'), 'text');
+  await desktop.getByRole('button', { name: 'Sembunyikan kata sandi' }).click();
+  await desktop.getByRole('button', { name: 'Buat akun', exact: true }).click();
   await desktop.getByText('Favorit, Isi Dapur, dan Belanja tersimpan di akun.').waitFor();
   await desktop.getByRole('button', { name: 'Salin catatan dari perangkat' }).click();
   await desktop.getByText('Catatan perangkat sudah disalin ke akun.').waitFor();
@@ -44,7 +48,7 @@ try {
   await desktop.getByRole('option', { name: 'bawang putih', exact: true }).click();
   await desktop.getByRole('button', { name: 'Tambahkan', exact: true }).click();
   await desktop.getByText('bawang putih', { exact: true }).waitFor();
-  await desktop.goto(origin);
+  await desktop.locator('header').getByRole('link', { name: 'Temu Lauk', exact: true }).click();
   const favorite = desktop.getByRole('button', { name: /Simpan favorit/ }).first();
   const favoriteName = (await favorite.getAttribute('aria-label')).replace('Simpan favorit', 'Hapus favorit');
   await favorite.click();
@@ -53,7 +57,8 @@ try {
   const mobile = await browser.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   await mobile.goto(origin + '/akun');
   await mobile.getByLabel('Email').fill(email);
-  await mobile.getByLabel('Kata sandi').fill(password);
+  assert.equal(new URL(mobile.url()).pathname, '/masuk');
+  await mobile.getByLabel('Kata sandi', { exact: true }).fill(password);
   await mobile.getByRole('button', { name: 'Masuk', exact: true }).click();
   await mobile.getByText('Favorit, Isi Dapur, dan Belanja tersimpan di akun.').waitFor();
   assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -66,8 +71,9 @@ try {
   await mobile.getByRole('heading', { name: 'Sudah dibeli', exact: true }).waitFor();
   await mobile.goto(origin + '/akun');
   await mobile.getByRole('button', { name: 'Keluar', exact: true }).click();
-  await mobile.getByRole('heading', { name: 'Masuk ke Temu Lauk', exact: true }).waitFor();
-  await mobile.getByRole('button', { name: 'Lupa kata sandi?' }).click();
+  await mobile.getByRole('heading', { name: 'Masuk', exact: true }).waitFor();
+  await mobile.getByRole('link', { name: 'Lupa kata sandi?' }).click();
+  assert.equal(new URL(mobile.url()).pathname, '/lupa-kata-sandi');
   await mobile.getByLabel('Email').fill(email);
   await mobile.getByRole('button', { name: 'Kirim tautan reset' }).click();
   await mobile.getByText('Jika email terdaftar, tautan reset akan dikirim.').waitFor();
@@ -87,7 +93,7 @@ try {
 
   await desktop.goto(origin + '/akun');
   await desktop.getByRole('button', { name: 'Keluar', exact: true }).click();
-  await desktop.getByRole('heading', { name: 'Masuk ke Temu Lauk', exact: true }).waitFor();
+  await desktop.getByRole('heading', { name: 'Masuk', exact: true }).waitFor();
   await desktop.goto(origin + '/belanja');
   await desktop.getByText('Catatan tamu', { exact: true }).waitFor();
   assert.equal(await desktop.getByText('Catatan akun', { exact: true }).count(), 0);

@@ -10,6 +10,7 @@ import { SearchPage } from '../features/recipes/SearchPage';
 import { ShoppingPage } from '../features/shopping-list/ShoppingPage';
 import { loadDataset } from '../lib/dataset';
 import { AccountPage } from '../features/account/AccountPage';
+import { AuthPage, authPages, type AuthPath } from '../features/account/AuthPage';
 import { accountConfigured, useAccount, useAccountNotes } from '../features/account/useAccount';
 import type { Notes } from '../lib/storage';
 import type { Dataset, Recipe, ShoppingItem } from '../types/data';
@@ -43,6 +44,8 @@ export function App() {
   const accountId = account.user?.uid;
   useEffect(() => setPending([]), [accountId]);
   const location = useLocation();
+  const path = location.pathname.replace(/\/+$/, '');
+  const authPath = Object.hasOwn(authPages, path) ? path as AuthPath : undefined;
   const logo = theme === 'dark' ? '/brand/logo-horizontal-dark.png' : '/brand/logo-horizontal.png';
 
   useLayoutEffect(() => {
@@ -65,9 +68,9 @@ export function App() {
   useEffect(() => {
     const page = navigation.find(item => item.to === location.pathname);
     const recipe = catalog?.recipes.find(item => '/resep/' + item.id === location.pathname);
-    const title = recipe?.title ?? (location.pathname === '/akun' ? 'Akun' : page?.label);
+    const title = authPath ? authPages[authPath].title : recipe?.title ?? (location.pathname === '/akun' ? 'Akun' : page?.label);
     document.title = title && location.pathname !== '/' ? title + ' | Temu Lauk' : 'Temu Lauk';
-  }, [location.pathname, catalog]);
+  }, [location.pathname, catalog, authPath]);
   useEffect(() => {
     if (!notice.text) return;
     const timer = setTimeout(() => setNotice(current => ({ ...current, text: '' })), 2800);
@@ -146,12 +149,16 @@ export function App() {
     </NavLink>);
   }
 
+  if (authPath) return <main id="konten">
+    <AuthPage key={authPath} path={authPath} account={account} logo={logo} />
+  </main>;
+
   return <>
     <a href="#konten" className="skip">Lewati ke konten</a>
     <header className="header"><div className="wrap header-inner">
       <Link to="/" className="logo"><img src={logo} width="518" height="153" alt="Temu Lauk" /></Link>
       <nav className="desktop-nav" aria-label="Navigasi utama">{links(false)}</nav>
-      <NavLink to="/akun" className="account-link">
+      <NavLink to={accountConfigured && !account.user ? "/masuk" : "/akun"} className="account-link">
         <UserRound size={20} aria-hidden="true" />{accountConfigured && !account.user ? 'Masuk' : 'Akun'}
       </NavLink>
       <button type="button" className="icon-button theme-toggle" aria-label={theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap'}
